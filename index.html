@@ -25,7 +25,6 @@ h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(40
 h3{font-size:19px;margin:0 0 6px;font-weight:600}
 p{margin:0 0 1em;max-width:62ch}
 .small{font-size:14px;color:var(--muted)}
-header{position:sticky;top:0;z-index:5;background:var(--black);color:var(--cream);border-bottom:1px solid #2c2824}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 .nav .mark{font-size:30px;text-decoration:none}
 .nav ul{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0}
@@ -94,6 +93,105 @@ footer .mark{font-size:clamp(56px,10vw,110px)}
 footer p{margin:0 0 6px}
 @media(max-width:820px){.hero .top,.find,.mgrid,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nav ul a{padding:0 8px;font-size:15px}.garments{gap:10px}.day span{font-size:17px}}
+
+:root{--black:#141210;--hcream:#f4ecdd;--hpaper:#fbf7ef;--red:#c8211e;--red-d:#9f1715;--hmuted:#6f665b;--hline:rgba(20,18,16,.1)}
+*{box-sizing:border-box;min-width:0}
+body{color:var(--black);font:16px/1.55 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mark{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.01em;line-height:.9;white-space:nowrap}
+.mark .st{font-family:"Permanent Marker",cursive;color:var(--red);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;margin-left:.1em;font-size:.82em}
+
+/* nav */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(244,236,221,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--hline)}
+.topbar .in{max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:24px}
+.topbar .mark{font-size:30px;margin-right:auto}
+.links{display:flex;gap:6px}
+.links a{padding:10px 14px;border-radius:10px;font-weight:500;font-size:15px;color:#3b352f}
+.links a:hover{background:rgba(20,18,16,.06);color:var(--black)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--black);color:var(--hpaper);font-weight:600;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:rgba(20,18,16,.06);align-items:center;justify-content:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--black);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-6px}.burger i::after{top:6px}
+
+/* hero */
+.hero2{max-width:1280px;margin:0 auto;padding:56px 28px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--hpaper);border:1px solid var(--hline);font-size:13px;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:#22a565;box-shadow:0 0 0 4px rgba(34,165,101,.16)}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(64px,7.2vw,112px);line-height:.9;letter-spacing:.005em;margin:24px 0 22px}
+h1 span{color:var(--red)}
+.lede{font-size:clamp(17px,1.4vw,20px);color:#4d463e;max-width:40ch;margin:0 0 32px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.hbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .15s ease,box-shadow .15s ease}
+.hbtn:hover{transform:translateY(-2px)}
+.b1{background:var(--red);color:#fff;box-shadow:0 10px 26px -10px rgba(200,33,30,.7)}
+.b2{background:var(--hpaper);border:1px solid var(--hline)}
+.meta{display:flex;gap:28px;margin-top:36px;padding-top:24px;border-top:1px solid var(--hline)}
+.meta div{font-size:14px;color:var(--hmuted)}
+.meta b{display:block;color:var(--black);font-size:16px;font-weight:600}
+
+/* stage */
+.stage{position:relative;aspect-ratio:1.18/1;border-radius:32px;background:linear-gradient(180deg,#f9f3e8 0%,#efe4d0 100%);border:1px solid var(--hline);overflow:hidden}
+.sun{position:absolute;width:62%;aspect-ratio:1;left:24%;top:9%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f6d9c6 0%,rgba(246,217,198,0) 68%)}
+.ghost{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-family:"Bebas Neue",sans-serif;font-size:clamp(80px,11vw,170px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(200,33,30,.16);white-space:nowrap;pointer-events:none}
+.road{position:absolute;left:0;right:0;bottom:0;height:24%;background:#1d1a17}
+.road::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#2d2924}
+.dash{position:absolute;left:-10%;right:-10%;top:58%;height:4px;background:repeating-linear-gradient(90deg,#4a443d 0 46px,transparent 46px 92px);animation:dash 2.8s cubic-bezier(.15,.75,.25,1) both}
+@keyframes dash{from{transform:translateX(-368px)}to{transform:none}}
+.van{position:absolute;left:5%;right:5%;bottom:6%}
+.van svg{display:block;width:100%;height:auto;overflow:visible}
+.rig{animation:drive 2.8s cubic-bezier(.15,.75,.25,1) both}
+@keyframes drive{from{transform:translateX(115%)}to{transform:none}}
+.body{transform-box:view-box;transform-origin:50% 90%;animation:settle .7s 2.65s ease-out both,idle 2.6s 3.4s ease-in-out infinite}
+@keyframes settle{0%{transform:rotate(0)}35%{transform:rotate(-1.1deg)}70%{transform:rotate(.4deg)}100%{transform:rotate(0)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 2.8s cubic-bezier(.15,.75,.25,1) both}
+@keyframes spin{from{transform:rotate(1080deg)}to{transform:rotate(0)}}
+.puff{transform-box:fill-box;transform-origin:center;opacity:0;animation:puff 2.4s 3s ease-out infinite}
+.puff:nth-of-type(2){animation-delay:3.8s}.puff:nth-of-type(3){animation-delay:4.6s}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:.55}100%{opacity:0;transform:translate(34px,-26px) scale(1.6)}}
+.glow{animation:glow 2.8s ease-out both}
+@keyframes glow{0%,80%{opacity:.9}100%{opacity:.35}}
+.tag{position:absolute;left:20px;top:20px;background:var(--hpaper);border:1px solid var(--hline);border-radius:16px;padding:12px 16px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35);opacity:0;animation:pop .5s 3s ease-out both}
+.tag small{display:block;font-size:12px;color:var(--hmuted);font-weight:500}
+.tag b{font-size:15px}
+.tag2{left:auto;right:20px;animation-delay:3.2s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* quick links */
+.quick{max-width:1280px;margin:0 auto;padding:40px 28px 64px}
+.qbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--hpaper);border:1px solid var(--hline);border-radius:22px;overflow:hidden}
+.qbar a{display:flex;align-items:center;gap:14px;padding:22px 22px;transition:background .15s}
+.qbar a+a{border-left:1px solid var(--hline)}
+.qbar a:hover{background:#fff}
+.qi{flex:none;width:44px;height:44px;border-radius:12px;background:#f8e3df;color:var(--red);display:grid;place-items:center}
+.qbar b{display:block;font-size:16px}.qbar div span{display:block;font-size:13.5px;color:var(--hmuted);line-height:1.35}
+.qbar .ar{margin-left:auto;color:#a59b8d;font-size:18px}
+
+@media(prefers-reduced-motion:reduce){.rig,.wheel,.dash,.body,.puff,.glow,.tag{animation:none!important;opacity:1}.puff{opacity:0}}
+@media(max-width:900px){
+  .links,.topbar .cta{display:none}.burger{display:inline-flex}
+  .hero2{grid-template-columns:minmax(0,1fr);padding-top:28px;gap:32px}
+  .stage{aspect-ratio:1.05/1;border-radius:24px}
+  .meta{gap:20px}
+  .tag2{display:none}
+  .hbtns .hbtn{flex:1 1 0;justify-content:center;padding:0 16px}
+  .qbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qbar a:nth-child(3){border-left:0}
+  .qbar a:nth-child(n+3){border-top:1px solid var(--hline)}
+  .qbar .ar{display:none}
+  .qbar a{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
+}
+
+
+body{background:#e9e6e1}
+.topbar{background:rgba(233,230,225,.85)}
+.status,.b2,.tag,.qbar{background:#f6f4f1}
+.stage{background:linear-gradient(180deg,#dcd8d1,#cfcac2)}
+.sun{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%)}
+
+:root{color-scheme:light}
+body{background:#e9e6e1}
+
 </style>
 </head>
 <body>
@@ -113,95 +211,129 @@ footer p{margin:0 0 6px}
   </defs>
 </svg>
 
-<header>
-  <nav class="nav" aria-label="Main">
-    <a class="mark" href="#top" aria-label="Espresso Street home">ESPRESSO<span class="st">ST</span></a>
-    <ul>
-      <li><a href="#find">Find us</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#merch">Merch</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
-</header>
+<header class="topbar"><div class="in">
+  <a class="mark" href="#">ESPRESSO<span class="st">ST</span></a>
+  <nav class="links" aria-label="Main"><a href="#find">Find us</a><a href="#menu">Menu</a><a href="#merch">Merch</a><a href="#about">About</a></nav>
+  <a class="cta" href="#find">Find the van →</a>
+  <button class="burger" aria-label="Open menu" style="border:0"><i></i></button>
+</div></header>
 
-<section class="hero band" id="top">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <p class="eyebrow">Mobile coffee · Leicester</p>
-        <h1 class="mark">ESPRESSO<span class="st">ST</span></h1>
-        <p class="lede">Proper espresso, poured from a vintage Citroën HY van on the streets of Leicester every weekend.</p>
-        <div class="btns">
-          <a class="btn red" href="#find">Find the van</a>
-          <a class="btn" href="#menu">See the menu</a>
-        </div>
-        <ul class="facts">
-          <li><small>Open</small><strong>Sat &amp; Sun</strong></li>
-          <li><small>Where</small><strong>Leicester</strong></li>
-          <li><small>Updates</small><strong><a href="https://www.instagram.com/espressostreet_/">@espressostreet_</a></strong></li>
-        </ul>
-      </div>
-      <div class="vanwrap">
-    <svg class="scene" viewBox="262 40 668 380" role="img" aria-label="Illustration of the Espresso Street Citroën HY van with its serving hatch open">
-      <defs>
-        <pattern id="awn" width="48" height="10" patternUnits="userSpaceOnUse">
-          <rect width="24" height="10" fill="#c8211e"/><rect x="24" width="24" height="10" fill="#f3ead8"/>
-        </pattern>
-        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f7f0e2"/><stop offset="1" stop-color="#dccfb5"/>
-        </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#4b5a63"/><stop offset="1" stop-color="#1f262b"/>
-        </linearGradient>
-        <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3a2a1f"/><stop offset="1" stop-color="#1c1410"/>
-        </linearGradient>
-      </defs>
-
-      <rect x="262" y="404" width="668" height="2" fill="#3a352f"/>
-      <ellipse cx="610" cy="372" rx="400" ry="14" fill="#000" opacity=".55"/>
-
-      <g transform="translate(250 0)">
-        <path d="M30 96 Q30 66 60 66 H500 Q560 66 580 140 L626 270 Q640 290 640 318 V352 Q640 362 630 362 H30 Z" fill="url(#body)" stroke="#141210" stroke-width="4"/>
-        <path d="M30 300 H632 Q640 310 640 318 V352 Q640 362 630 362 H30 Z" fill="#141210" opacity=".14"/>
-        <g stroke="#b9aa8c" stroke-width="5">
-          <path d="M60 282 V350 M86 282 V350 M112 282 V350 M138 282 V350 M164 282 V350 M190 282 V350 M216 282 V350 M242 282 V350 M268 282 V350 M294 282 V350 M320 282 V350 M346 282 V350 M372 282 V350 M398 282 V350 M424 282 V350"/>
-        </g>
-        <path d="M468 96 V350" stroke="#141210" stroke-width="3"/>
-        <path d="M482 90 H520 Q546 92 558 140 L568 180 H482 Z" fill="url(#glass)" stroke="#141210" stroke-width="3"/>
-        <path d="M494 100 L520 100" stroke="#8aa0ab" stroke-width="4" stroke-linecap="round"/>
-        <rect x="486" y="214" width="26" height="8" rx="4" fill="#141210"/>
-        <circle cx="616" cy="282" r="16" fill="#f7f0e2" stroke="#141210" stroke-width="4"/>
-        <circle cx="612" cy="278" r="5" fill="#fff"/>
-        <rect x="560" y="340" width="90" height="16" rx="6" fill="#141210"/>
-
-        <rect x="80" y="120" width="340" height="132" rx="6" fill="url(#inside)" stroke="#141210" stroke-width="4"/>
-        <rect x="120" y="170" width="120" height="62" rx="6" fill="#c9c2b6"/>
-        <rect x="120" y="170" width="120" height="12" rx="4" fill="#e9e3d8"/>
-        <rect x="140" y="196" width="12" height="18" fill="#141210"/><rect x="200" y="196" width="12" height="18" fill="#141210"/>
-        <g fill="#f3ead8"><path d="M300 222 h24 l-3 22 h-18 z"/><path d="M334 222 h24 l-3 22 h-18 z"/></g>
-        <rect x="300" y="218" width="24" height="6" fill="#c8211e"/><rect x="334" y="218" width="24" height="6" fill="#c8211e"/>
-        <g class="steam" fill="none" stroke="#f3ead8" stroke-width="3" stroke-linecap="round" opacity=".7">
-          <path d="M312 210 q-8 -10 0 -20 q8 -10 0 -20"/>
-          <path d="M346 210 q-8 -10 0 -20 q8 -10 0 -20"/>
-          <path d="M330 200 q-6 -8 0 -16 q6 -8 0 -16"/>
-        </g>
-        <rect x="68" y="244" width="364" height="16" rx="4" fill="#141210"/>
-        <path d="M70 120 H430 L452 78 H48 Z" fill="url(#awn)" stroke="#141210" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M48 78 Q60 92 72 78 Q84 92 96 78 Q108 92 120 78 Q132 92 144 78 Q156 92 168 78 Q180 92 192 78 Q204 92 216 78 Q228 92 240 78 Q252 92 264 78 Q276 92 288 78 Q300 92 312 78 Q324 92 336 78 Q348 92 360 78 Q372 92 384 78 Q396 92 408 78 Q420 92 432 78 Q444 92 452 78" fill="#c8211e" stroke="#141210" stroke-width="3"/>
-
-        <text x="252" y="296" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="46" fill="#141210">ESPRESSO<tspan font-family="Permanent Marker, cursive" font-size="36" dx="8" fill="#c8211e" text-decoration="underline">ST</tspan></text>
-
-        <g>
-          <circle cx="140" cy="362" r="44" fill="#141210"/><circle cx="140" cy="362" r="20" fill="#c9c2b6"/><circle cx="140" cy="362" r="6" fill="#141210"/>
-          <circle cx="540" cy="362" r="44" fill="#141210"/><circle cx="540" cy="362" r="20" fill="#c9c2b6"/><circle cx="540" cy="362" r="6" fill="#141210"/>
-        </g>
-      </g>
-
-    </svg>
-      </div>
+<section class="hero2" id="top">
+  <div>
+    <span class="status"><i></i>Open this weekend · Sat &amp; Sun</span>
+    <h1>Leicester’s little<br><span>red coffee van.</span></h1>
+    <p class="lede">Proper espresso and silky flat whites, poured from our vintage Citroën HY every weekend.</p>
+    <div class="hbtns">
+      <a class="hbtn b1" href="#find">Find the van <span aria-hidden="true">→</span></a>
+      <a class="hbtn b2" href="#menu">View the menu</a>
     </div>
+    <div class="meta">
+      <div><b>Sat 8–2</b>Saturday</div>
+      <div><b>Sun 9–2</b>Sunday</div>
+      <div><b>£3.20</b>Flat white</div>
+    </div>
+  </div>
+
+  <div class="stage" role="img" aria-label="Animated illustration of the red Espresso Street Citroën HY van driving in and parking">
+    <div class="sun"></div>
+    <div class="ghost">ESPRESSO ST</div>
+    <div class="road"><div class="dash"></div></div>
+    <div class="van">
+      <svg viewBox="0 0 820 470" aria-hidden="true">
+        <defs>
+          <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9302a"/><stop offset=".55" stop-color="#c8211e"/><stop offset="1" stop-color="#a51916"/>
+          </linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5d6c74"/><stop offset="1" stop-color="#232a2f"/>
+          </linearGradient>
+          <pattern id="ribs" width="22" height="10" patternUnits="userSpaceOnUse">
+            <rect width="22" height="10" fill="transparent"/>
+            <rect x="0" width="7" height="10" fill="#000" opacity=".13"/>
+            <rect x="7" width="2" height="10" fill="#fff" opacity=".1"/>
+          </pattern>
+          <clipPath id="bodyclip"><path id="bodyshape" d="M262 86 H752 Q782 86 782 116 V372 H128 Q100 372 100 344 V306 Q100 262 140 244 L178 226 L222 106 Q230 86 262 86 Z"/></clipPath>
+        </defs>
+
+        <ellipse cx="440" cy="438" rx="360" ry="16" fill="#000" opacity=".45"/>
+
+        <g class="rig">
+          <g class="body">
+            <!-- body -->
+            <use href="#bodyshape" fill="url(#red)"/>
+            <g clip-path="url(#bodyclip)">
+              <!-- corrugated lower half and upper strip -->
+              <rect x="100" y="262" width="690" height="112" fill="url(#ribs)"/>
+              <rect x="400" y="96" width="390" height="24" fill="url(#ribs)"/>
+              <!-- belt line -->
+              <rect x="100" y="252" width="690" height="6" fill="#8f1412" opacity=".55"/>
+              <!-- top highlight -->
+              <rect x="100" y="104" width="690" height="10" fill="#fff" opacity=".08"/>
+              <!-- front shading -->
+              <path d="M100 300 Q100 260 140 244 L178 226 L190 226 L150 372 H100 Z" fill="#000" opacity=".12"/>
+            </g>
+            <!-- black roof -->
+            <path d="M258 70 H756 Q790 70 790 100 V108 Q790 94 776 94 H226 L232 82 Q238 70 258 70 Z" fill="#1b1917"/>
+            <path d="M226 94 H786 V104 H222 Z" fill="#1b1917"/>
+            <!-- cab windows -->
+            <path d="M236 122 H312 V214 H202 Z" fill="url(#win)" stroke="#1b1917" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M246 132 L262 132 L236 200 L222 200 Z" fill="#fff" opacity=".18"/>
+            <rect x="330" y="122" width="62" height="92" rx="6" fill="url(#win)" stroke="#1b1917" stroke-width="5"/>
+            <path d="M340 132 h12 l-10 70 h-8 z" fill="#fff" opacity=".14"/>
+            <!-- door seams -->
+            <path d="M320 112 V366 M404 112 V366" stroke="#7d110f" stroke-width="3" opacity=".8"/>
+            <rect x="288" y="232" width="22" height="7" rx="3.5" fill="#1b1917"/>
+            <!-- wordmark panel -->
+            <text x="596" y="208" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="82" fill="#fbf4e6" letter-spacing="1">ESPRESSO<tspan font-family="Permanent Marker, cursive" font-size="62" dx="10" text-decoration="underline">ST</tspan></text>
+            <text x="596" y="236" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="600" font-size="13" letter-spacing="4" fill="#fbf4e6" opacity=".85">MOBILE COFFEE · LEICESTER</text>
+            <!-- front: grille chevrons + headlight -->
+            <path d="M108 280 l12 -8 l12 8 M108 292 l12 -8 l12 8" fill="none" stroke="#e8e0d2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+            <circle cx="150" cy="300" r="20" fill="#1b1917"/>
+            <circle cx="150" cy="300" r="15" fill="#f4ecdd"/>
+            <circle class="glow" cx="150" cy="300" r="15" fill="#fff6c9"/>
+            <circle cx="146" cy="296" r="4" fill="#fff"/>
+            <!-- wheel arches -->
+            <path d="M156 372 A62 62 0 0 1 280 372 Z" fill="#1b1917"/>
+            <path d="M596 372 A62 62 0 0 1 720 372 Z" fill="#1b1917"/>
+            <!-- bumpers -->
+            <rect x="88" y="358" width="110" height="16" rx="6" fill="#1b1917"/>
+            <rect x="742" y="358" width="54" height="16" rx="6" fill="#1b1917"/>
+            <!-- number plate (blank) -->
+            <rect x="92" y="330" width="16" height="22" rx="2" fill="#f6d34a"/>
+          </g>
+          <!-- wheels -->
+          <g class="wheel">
+            <circle cx="218" cy="384" r="50" fill="#141210"/>
+            <circle cx="218" cy="384" r="27" fill="#2a2724"/>
+            <circle cx="218" cy="384" r="19" fill="#d9d3c8"/>
+            <circle cx="218" cy="384" r="7" fill="#141210"/>
+            <circle cx="218" cy="365" r="3" fill="#141210"/><circle cx="218" cy="403" r="3" fill="#141210"/>
+          </g>
+          <g class="wheel">
+            <circle cx="658" cy="384" r="50" fill="#141210"/>
+            <circle cx="658" cy="384" r="27" fill="#2a2724"/>
+            <circle cx="658" cy="384" r="19" fill="#d9d3c8"/>
+            <circle cx="658" cy="384" r="7" fill="#141210"/>
+            <circle cx="658" cy="365" r="3" fill="#141210"/><circle cx="658" cy="403" r="3" fill="#141210"/>
+          </g>
+          <!-- exhaust -->
+          <circle class="puff" cx="800" cy="372" r="9" fill="#cfc7ba"/>
+          <circle class="puff" cx="800" cy="372" r="9" fill="#cfc7ba"/>
+          <circle class="puff" cx="800" cy="372" r="9" fill="#cfc7ba"/>
+        </g>
+      </svg>
+    </div>
+    <div class="tag"><small>This weekend</small><b>Leicester · Sat &amp; Sun</b></div>
+    <div class="tag tag2"><small>Today’s pick</small><b>Flat white £3.20</b></div>
+  </div>
+</section>
+
+<section class="quick" aria-label="Quick links">
+  <div class="qbar">
+    <a href="#find"><span class="qi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Find the van</b><span>Pitch &amp; opening times</span></div><span class="ar">→</span></a>
+    <a href="#menu"><span class="qi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></span><div><b>Menu</b><span>Coffee, chai &amp; extras</span></div><span class="ar">→</span></a>
+    <a href="#merch"><span class="qi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0z"/><path d="M3 15h10l8 2"/></svg></span><div><b>Merch</b><span>Caps, hoodies &amp; more</span></div><span class="ar">→</span></a>
+    <a href="https://www.instagram.com/espressostreet_/"><span class="qi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><b>Instagram</b><span>@espressostreet_</span></div><span class="ar">→</span></a>
   </div>
 </section>
 
