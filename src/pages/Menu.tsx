@@ -119,6 +119,17 @@ export default function Menu() {
                   <Item key={m.id} m={m} />
                 ))}
               </ul>
+              {g.id === groups[groups.length - 1].id && (
+                // the van sketch from the printed menu board, parked beside the last section
+                <img
+                  src="/media/van-sketch.png"
+                  alt="Line drawing of the Espresso St Citroën HY van with its hatch open"
+                  loading="lazy"
+                  className="ml-auto mt-8 block w-full max-w-[420px]"
+                  width={820}
+                  height={765}
+                />
+              )}
             </div>
           ))}
         </div>
