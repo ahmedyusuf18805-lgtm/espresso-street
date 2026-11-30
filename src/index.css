@@ -35,6 +35,13 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .anim-pull-up { animation: pull-up 1.2s cubic-bezier(.16, .84, .3, 1) both; }
+@keyframes drive {
+  0% { transform: translateX(70%); opacity: 0; }
+  15% { opacity: 1; }
+  80% { transform: translateX(-1.5%) rotate(-.6deg); }
+  100% { transform: none; }
+}
+.anim-drive { animation: drive 1.3s cubic-bezier(.2, .8, .25, 1) both; transform-origin: 40% 95%; }
 .anim-rise { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {

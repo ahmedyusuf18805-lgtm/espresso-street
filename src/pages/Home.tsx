@@ -12,7 +12,7 @@ function Hero() {
   const s = useSettings()
   return (
     <section className="relative overflow-hidden">
-      <div className="wrap grid min-h-[calc(100svh-68px)] items-center gap-10 pb-12 lg:grid-cols-2 lg:py-0">
+      <div className="wrap grid min-h-[calc(100svh-68px)] items-center gap-6 py-8 lg:grid-cols-2 lg:py-0">
         <div className="order-2 lg:order-1 lg:py-16">
           <h1 className="display anim-rise text-[52px] sm:text-[81px] lg:text-[72px] xl:text-[81px]" style={{ animationDelay: '.55s' }}>
             Craft coffee.
@@ -25,12 +25,12 @@ function Hero() {
             Specialty coffee and sealed iced cans, served from the Citroën HY we rebuilt ourselves.
           </p>
           <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '.8s' }}>
-            <a href="#find" className="btn btn-red">
+            <Link to="/catering#book" className="btn btn-red h-14 w-full px-8 text-[17px] shadow-[0_10px_24px_-10px_rgba(217,26,42,.7)] sm:w-auto">
+              Book us for your event
+            </Link>
+            <a href="#find" className="btn btn-line h-14 w-full px-7 text-[17px] sm:w-auto">
               Find the van
             </a>
-            <Link to="/catering" className="btn btn-line">
-              Book for an event
-            </Link>
           </div>
           <dl className="anim-rise mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-steel-line pt-5 text-[15px]" style={{ animationDelay: '.9s' }}>
             <div>
@@ -48,14 +48,14 @@ function Hero() {
           </dl>
         </div>
 
-        {/* the van "pulls up": the photo wipes in from the right, once */}
-        <div className="relative order-1 -mx-5 sm:-mx-8 lg:order-2 lg:-mr-[max(2rem,calc((100vw-1200px)/2+2rem))] lg:ml-0 lg:h-[calc(100svh-68px)]">
+        {/* the van "pulls up": the sketch drives in from the right, once */}
+        <div className="relative order-1 -mr-5 sm:-mr-8 lg:order-2 lg:-mr-[max(2rem,calc((100vw-1200px)/2+2rem))]">
           <img
-            src="/media/van-side.webp"
-            alt="The red Espresso St Citroën HY van with its serving hatch open, parked under trees"
-            className="anim-pull-up h-full max-h-[70svh] w-full object-cover object-[22%_50%] lg:max-h-none"
-            width={1600}
-            height={1216}
+            src="/media/van-sketch.png"
+            alt="Line drawing of the red Espresso St Citroën HY van with its serving hatch open"
+            className="anim-drive ml-auto block h-auto w-full max-w-[820px]"
+            width={820}
+            height={765}
           />
         </div>
       </div>
