@@ -5,6 +5,7 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Catering from './pages/Catering'
 import { Wordmark } from './components/Layout'
 
 function ComingSoon({ title }: { title: string }) {
@@ -43,7 +44,7 @@ createRoot(document.getElementById('root')!).render(
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="menu" element={<ComingSoon title="The Menu" />} />
-            <Route path="catering" element={<ComingSoon title="Event Catering" />} />
+            <Route path="catering" element={<Catering />} />
             <Route path="shop" element={<ComingSoon title="The Shop" />} />
             <Route path="*" element={<NotFound />} />
           </Route>
