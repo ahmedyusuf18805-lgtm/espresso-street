@@ -25,8 +25,8 @@ const TIMELINE: { year: string; title: string; body: string }[] = [
   },
   {
     year: 'Today',
-    title: 'Back on the street',
-    body: 'Restored HYs have found a second life as food and coffee vans across Europe. Ours is one of them.',
+    title: 'Our 1957 fire truck, now a coffee van',
+    body: 'Ours started life in 1957 as a fire truck in France. We brought it to Leicester, and over two months Ahmed and Hussain stripped it back and rebuilt it by hand into a coffee van. Now, instead of racing to fires, it parks up on Victoria Park Road every weekend and pours espresso through the hatch.',
   },
 ]
 
@@ -43,7 +43,7 @@ export default function Story() {
             coffee on Victoria Park Road.
           </p>
         </div>
-        <Polaroid tilt={2} caption="Our HY, hatch up" className="mx-auto w-full max-w-[540px]">
+        <Polaroid tilt={2} caption="Our 1957 HY, hatch up" className="mx-auto w-full max-w-[540px]">
           <img src="/media/van-side.webp" alt="The red Espresso St Citroën HY with its serving hatch open" className="aspect-[4/3] w-full object-cover" />
         </Polaroid>
       </section>
@@ -104,10 +104,11 @@ export default function Story() {
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white/85">
               <p>Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.</p>
               <p>
-                We bought our HY and rebuilt it by hand, then fitted it out properly: a La Marzocco Linea Mini for the espresso, a Mahlkönig
-                grinder, and an off-grid battery system so it runs silent, with no generator, wherever we park it.
+                Our HY was built in 1957 and spent its working life as a fire truck in France. We brought it over and spent two months
+                rebuilding it by hand, then fitted it out properly: a La Marzocco Linea Mini for the espresso, a Mahlkönig grinder, and an
+                off-grid battery system so it runs silent, with no generator, wherever we park it.
               </p>
-              <p>It spent its working life carrying things. Now it carries coffee.</p>
+              <p>It used to answer emergency calls. Now it answers coffee orders.</p>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/catering#book" className="btn btn-white h-14 px-8 text-[17px]">
