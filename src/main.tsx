@@ -5,17 +5,16 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import { Logo } from './components/Brand'
+import { Wordmark } from './components/Layout'
 
 function ComingSoon({ title }: { title: string }) {
   return (
     <section className="wrap grid min-h-[60vh] place-items-center py-24 text-center">
       <div>
-        <p className="script -rotate-2 text-[32px] text-red">Stage 2</p>
-        <h1 className="h-display text-[clamp(60px,9vw,120px)]">{title}</h1>
-        <p className="mx-auto mt-3 max-w-md text-ink-muted">This page is being built next.</p>
-        <Link to="/" className="push push-red mt-8">
-          Back to the van
+        <h1 className="display text-[81px]">{title}</h1>
+        <p className="mx-auto mt-3 max-w-md text-espresso-soft">This page is being built in the next stage.</p>
+        <Link to="/" className="btn btn-red mt-8">
+          Back to the homepage
         </Link>
       </div>
     </section>
@@ -26,10 +25,10 @@ function NotFound() {
   return (
     <section className="wrap grid min-h-[60vh] place-items-center py-24 text-center">
       <div>
-        <Logo className="text-6xl" />
-        <h1 className="h-display mt-6 text-[clamp(52px,8vw,100px)]">Wrong turn</h1>
-        <Link to="/" className="push push-red mt-8">
-          Back to the van
+        <Wordmark className="text-6xl" />
+        <h1 className="display mt-6 text-[65px]">Page not found</h1>
+        <Link to="/" className="btn btn-red mt-8">
+          Back to the homepage
         </Link>
       </div>
     </section>

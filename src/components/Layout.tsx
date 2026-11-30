@@ -1,206 +1,135 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Mail, MapPin, Menu as MenuIcon, X } from 'lucide-react'
-import { Instagram } from './Icons'
-import { Logo } from './Brand'
+import { Menu as MenuIcon, X } from 'lucide-react'
 import { useSettings, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, COMPANY } from '../lib/data'
 import { useStatus } from '../lib/status'
 import { cn } from '../lib/utils'
 
-const LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/menu', label: 'Menu' },
-  { to: '/#find', label: 'Find Us' },
-  { to: '/catering', label: 'Event Catering' },
-  { to: '/shop', label: 'Shop' },
-]
-
-export function StatusPill({ className }: { className?: string }) {
-  const s = useSettings()
-  const st = useStatus(s)
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <span
-      role="status"
-      className={cn(
-        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-asphalt bg-white px-3 py-1 text-[12.5px] font-bold shadow-push-sm',
-        className,
-      )}
-    >
-      <span className="relative flex h-2.5 w-2.5">
-        {st.open && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />}
-        <span className={cn('relative inline-flex h-2.5 w-2.5 rounded-full', st.open ? 'bg-emerald-500' : st.label.startsWith('Closed') ? 'bg-red' : 'bg-zinc-300 ring-1 ring-zinc-400')} />
+    <span className={cn('inline-flex items-baseline whitespace-nowrap font-display leading-none tracking-[.02em]', className)} aria-label="Espresso St">
+      ESPRESSO
+      <span className="ml-[.12em] font-marker text-[.78em] text-red underline decoration-[.08em] underline-offset-[.14em]" aria-hidden="true">
+        ST
       </span>
+    </span>
+  )
+}
+
+export function Status({ className }: { className?: string }) {
+  const st = useStatus(useSettings())
+  return (
+    <span role="status" className={cn('inline-flex items-center gap-2 text-[14px] text-espresso-soft', className)}>
+      <span className={cn('h-2 w-2 rounded-full', st.open ? 'bg-matcha' : st.label.startsWith('Closed') ? 'bg-red' : 'bg-espresso/25')} />
       {st.label}
     </span>
   )
 }
 
-function Navbar() {
+const NAV = [
+  { to: '/menu', label: 'Menu' },
+  { to: '/#find', label: 'Find us' },
+  { to: '/catering', label: 'Catering' },
+  { to: '/shop', label: 'Shop' },
+]
+
+function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname, hash } = useLocation()
   useEffect(() => setOpen(false), [pathname, hash])
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 10)
+    const f = () => setScrolled(window.scrollY > 4)
     f()
     addEventListener('scroll', f, { passive: true })
     return () => removeEventListener('scroll', f)
   }, [])
 
   return (
-    <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b-2 backdrop-blur-md transition-colors',
-          scrolled || open ? 'border-asphalt bg-cream/85' : 'border-transparent bg-cream/40',
-        )}
-      >
-        <div className="wrap flex h-[72px] items-center gap-4">
-          <Link to="/" aria-label="Espresso St home" className="shrink-0">
-            <Logo className="text-[30px] sm:text-[34px]" />
-          </Link>
-          <StatusPill className="hidden sm:inline-flex" />
-          <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
-            {LINKS.map((l) =>
-              l.to.includes('#') ? (
-                <Link key={l.to} to={l.to} className="rounded-full px-3 py-2 text-[14.5px] font-semibold hover:bg-asphalt/5">
-                  {l.label}
-                </Link>
-              ) : (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  end={l.end}
-                  className={({ isActive }) =>
-                    cn('rounded-full px-3 py-2 text-[14.5px] font-semibold hover:bg-asphalt/5', isActive && !hash && 'bg-asphalt text-cream hover:bg-asphalt')
-                  }
-                >
-                  {l.label}
-                </NavLink>
-              ),
-            )}
-          </nav>
-          <Link to="/catering#book" className="push push-red push-sm ml-2 hidden lg:inline-flex">
-            Book Van for Event
-          </Link>
-          <button
-            className="ml-auto grid h-11 w-11 place-items-center rounded-xl border-2 border-asphalt bg-white shadow-push-sm lg:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={20} /> : <MenuIcon size={20} />}
-          </button>
-        </div>
-        <div className="wrap -mt-1 pb-2 sm:hidden">
-          <StatusPill />
-        </div>
-      </header>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-x-0 top-[104px] z-40 border-b-2 border-asphalt bg-cream px-5 pb-6 pt-2 shadow-2xl sm:top-[72px] lg:hidden"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-          >
-            {LINKS.map((l, i) => (
-              <motion.div key={l.to} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.03 * i }}>
-                <Link to={l.to} className="flex items-center justify-between border-b border-asphalt/10 py-4 font-display text-[34px] leading-none">
-                  {l.label} <span className="font-sans text-xl text-red">→</span>
-                </Link>
-              </motion.div>
+    <header className={cn('fixed inset-x-0 top-0 z-50 bg-white transition-shadow', (scrolled || open) && 'shadow-[0_1px_0_#D9DDE1]')}>
+      <div className="wrap flex h-[68px] items-center gap-8">
+        <Link to="/" aria-label="Espresso St home">
+          <Wordmark className="text-[30px]" />
+        </Link>
+        <Status className="hidden md:inline-flex" />
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-7 lg:flex">
+          {NAV.map((n) =>
+            n.to.includes('#') ? (
+              <Link key={n.to} to={n.to} className="text-[16px] font-medium hover:text-red">
+                {n.label}
+              </Link>
+            ) : (
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('text-[16px] font-medium hover:text-red', isActive && 'text-red')}>
+                {n.label}
+              </NavLink>
+            ),
+          )}
+        </nav>
+        <Link to="/catering#book" className="btn btn-red hidden h-10 px-5 text-[15px] lg:inline-flex">
+          Book the van
+        </Link>
+        <button className="-mr-2 ml-auto grid h-11 w-11 place-items-center lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          {open ? <X size={22} /> : <MenuIcon size={22} />}
+        </button>
+      </div>
+      {open && (
+        <div className="border-t border-steel-line bg-white lg:hidden">
+          <nav aria-label="Mobile" className="wrap flex flex-col py-3">
+            {NAV.map((n) => (
+              <Link key={n.to} to={n.to} className="py-3 text-[21px] font-medium">
+                {n.label}
+              </Link>
             ))}
-            <Link to="/catering#book" className="push push-red mt-5 w-full">
-              Book Van for Event
+            <Status className="py-3" />
+            <Link to="/catering#book" className="btn btn-red mb-3 mt-2">
+              Book the van
             </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          </nav>
+        </div>
+      )}
+    </header>
   )
 }
 
 function Footer() {
   const s = useSettings()
-  const hrs = (h: string) => h.replace(' - ', '–')
+  const h = (x: string) => x.replace(' - ', '–')
   return (
-    <footer className="relative overflow-hidden bg-asphalt pt-20 text-cream">
-      <div className="halftone pointer-events-none absolute inset-0 text-white/[.04]" />
-      <div className="wrap relative grid gap-12 pb-12 lg:grid-cols-[1.15fr_1fr]">
-        {/* roadside sign */}
-        <div className="flex flex-col items-start">
-          <div className="relative rounded-[22px] border-4 border-[#2c2a27] bg-[#161514] px-7 pb-6 pt-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)]">
-            <div className="absolute -top-3 left-6 right-6 flex justify-between">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <span key={i} className="neon-bulb h-2.5 w-2.5 rounded-full bg-mustard" style={{ animationDelay: `${i * 0.18}s` }} />
-              ))}
-            </div>
-            <p className="neon-text font-display text-[clamp(54px,8vw,92px)] leading-none tracking-[.03em] text-[#ffd9dc]">
-              ESPRESSO <span className="font-marker text-[.8em]">ST</span>
-            </p>
-            <div className="mt-2 flex items-center gap-3">
-              <span className="neon-amber inline-block rounded-md border-2 border-mustard/70 px-2.5 py-0.5 font-display text-xl tracking-[.18em] text-mustard">
-                OPEN WEEKENDS
-              </span>
-              <span className="font-script text-2xl text-cream/70">coffee · cans · bakes</span>
-            </div>
-          </div>
-          <div className="ml-12 h-16 w-3 bg-[#2c2a27]" />
-          <a
-            href={MAPS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="-mt-2 inline-flex items-center gap-2 rounded-full border-2 border-cream/20 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
-          >
-            <MapPin size={16} className="text-red" /> {s.permanent_location}, UK
+    <footer className="bg-espresso text-white/75">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Wordmark className="text-[52px] text-white" />
+          <p className="mt-4 max-w-[34ch] text-[15px]">Specialty coffee and iced cans from a rebuilt Citroën HY, based in Leicester.</p>
+        </div>
+        <div className="text-[15px]">
+          <h2 className="mb-3 font-semibold text-white">Find us</h2>
+          <p>{s.permanent_location}</p>
+          <p>Saturday {h(s.sat_hours)}</p>
+          <p>Sunday {h(s.sun_hours)}</p>
+          <a href={MAPS_URL} target="_blank" rel="noreferrer" className="mt-2 inline-block text-white underline underline-offset-4">
+            Get directions
           </a>
         </div>
-
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
-            <h4 className="mb-3 font-display text-2xl tracking-wide text-white">Find us</h4>
-            <p className="text-sm text-cream/70">Sat {hrs(s.sat_hours)}</p>
-            <p className="text-sm text-cream/70">Sun {hrs(s.sun_hours)}</p>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-mustard hover:underline">
-              Directions →
-            </a>
-          </div>
-          <div>
-            <h4 className="mb-3 font-display text-2xl tracking-wide text-white">Explore</h4>
-            {[
-              ['/menu', 'Menu'],
-              ['/catering', 'Event catering'],
-              ['/shop', 'Shop'],
-              ['/#story', 'Our story'],
-            ].map(([to, l]) => (
-              <Link key={to} to={to} className="block py-0.5 text-sm text-cream/70 hover:text-white">
-                {l}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <h4 className="mb-3 font-display text-2xl tracking-wide text-white">Say hello</h4>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-2 break-all py-0.5 text-sm text-cream/70 hover:text-white">
-              <Mail size={15} className="shrink-0" /> {CONTACT_EMAIL}
-            </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-0.5 text-sm text-cream/70 hover:text-white">
-              <Instagram size={15} /> {INSTAGRAM_HANDLE}
-            </a>
-          </div>
+        <div className="flex flex-col gap-1 text-[15px]">
+          <h2 className="mb-2 font-semibold text-white">Visit</h2>
+          <Link to="/menu" className="hover:text-white">Menu</Link>
+          <Link to="/catering" className="hover:text-white">Event catering</Link>
+          <Link to="/shop" className="hover:text-white">Shop</Link>
+          <Link to="/#story" className="hover:text-white">Our story</Link>
+        </div>
+        <div className="flex flex-col gap-1 text-[15px]">
+          <h2 className="mb-2 font-semibold text-white">Contact</h2>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-white">{CONTACT_EMAIL}</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="hover:text-white">Instagram {INSTAGRAM_HANDLE}</a>
         </div>
       </div>
-      <div className="corrugated h-3 bg-red" />
-      <div className="bg-red">
-        <div className="wrap flex flex-wrap items-center justify-between gap-2 py-4 text-[12.5px] font-semibold text-white/90">
+      <div className="border-t border-white/10">
+        <div className="wrap flex flex-wrap justify-between gap-2 py-5 text-[13.6px] text-white/50">
           <span>
             © {new Date().getFullYear()} {COMPANY.name}
-            {COMPANY.number ? ` · Registered in England & Wales No. ${COMPANY.number}` : ''}
+            {COMPANY.number ? `, registered in England and Wales no. ${COMPANY.number}` : ''}
           </span>
-          <span>Leicester born · Catering UK-wide</span>
+          <span>Leicester, UK</span>
         </div>
       </div>
     </footer>
@@ -211,7 +140,7 @@ function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 60)
+      const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 50)
       return () => window.clearTimeout(t)
     }
     window.scrollTo(0, 0)
@@ -223,8 +152,8 @@ export default function Layout() {
   return (
     <>
       <ScrollManager />
-      <Navbar />
-      <main className="pt-[104px] sm:pt-[72px]">
+      <Header />
+      <main className="pt-[68px]">
         <Outlet />
       </main>
       <Footer />

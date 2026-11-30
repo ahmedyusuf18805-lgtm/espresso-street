@@ -2,95 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Type scale (1.25 ratio from 17px body):
+  13.6 · 17 · 21 · 26.5 · 33 · 41.5 · 52 · 65 · 81 · 101 · 127
+*/
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body {
-    @apply bg-cream text-asphalt font-sans antialiased;
-    overflow-x: clip;
-    /* warm paper grain */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  :focus-visible { outline: 3px solid #D91A2A; outline-offset: 3px; border-radius: 6px; }
-  ::selection { background: #EBB338; color: #111; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-milk font-sans text-espresso antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #D91A2A; outline-offset: 3px; border-radius: 4px; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .display { @apply font-display font-normal leading-[.92] tracking-[.01em]; }
+  .h2 { @apply font-display font-normal leading-[.92] tracking-[.01em] text-[52px] sm:text-[65px] lg:text-[81px]; }
+  .lead { @apply max-w-prose text-[19px] leading-[1.55] text-espresso-soft; }
 
-  .h-display { @apply font-display uppercase leading-[.88] tracking-[.015em]; }
+  .btn { @apply inline-flex h-12 items-center justify-center rounded-md px-6 text-[16px] font-semibold transition-colors duration-150; }
+  .btn-red { @apply bg-red text-white hover:bg-red-deep; }
+  .btn-dark { @apply bg-espresso text-white hover:bg-black; }
+  .btn-line { @apply border border-espresso/25 text-espresso hover:border-espresso; }
+  .btn-white { @apply bg-white text-espresso hover:bg-steel; }
 
-  .script { @apply font-script font-bold leading-none; }
-
-  /* halftone dots, used as an overlay with mix-blend */
-  .halftone {
-    background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
-    background-size: 9px 9px;
-  }
-  .halftone-fade {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-  }
-
-  /* fluted / corrugated HY bodywork strip */
-  .corrugated {
-    background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 6px, rgba(255,255,255,.12) 6px 8px, transparent 8px 14px);
-  }
-  .corrugated-border { position: relative; }
-  .corrugated-border::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px;
-    background: repeating-linear-gradient(90deg, #111 0 3px, transparent 3px 7px);
-    opacity: .14;
-  }
-
-  /* retro dashboard push buttons */
-  .push {
-    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-2xl border-2 border-asphalt px-6 font-bold uppercase tracking-wide;
-    min-height: 54px; font-size: 15px;
-    box-shadow: 0 5px 0 0 #111;
-    transition: transform .08s ease, box-shadow .08s ease, background-color .15s;
-  }
-  .push:hover { transform: translateY(-1px); box-shadow: 0 6px 0 0 #111; }
-  .push:active { transform: translateY(5px); box-shadow: 0 0 0 0 #111; }
-  .push-red { @apply bg-red text-white; }
-  .push-red:hover { @apply bg-red-light; }
-  .push-cream { @apply bg-cream text-asphalt; }
-  .push-cream:hover { @apply bg-white; }
-  .push-mustard { @apply bg-mustard text-asphalt; }
-  .push-dark { @apply bg-asphalt text-cream; border-color: #111; box-shadow: 0 5px 0 0 #D91A2A; }
-  .push-dark:hover { box-shadow: 0 6px 0 0 #D91A2A; }
-  .push-dark:active { box-shadow: 0 0 0 0 #D91A2A; }
-  .push-sm { min-height: 42px; font-size: 13px; @apply rounded-xl px-4; box-shadow: 0 3px 0 0 #111; }
-  .push-sm:active { transform: translateY(3px); }
-
-  /* polaroid frames */
-  .polaroid { @apply bg-white p-3 pb-12 shadow-polaroid; }
-  .polaroid > img, .polaroid > video { @apply block h-full w-full object-cover; }
-  .polaroid-caption { @apply absolute bottom-3 left-0 right-0 text-center font-script text-2xl text-asphalt; }
-
-  /* price sticker */
-  .price-sticker {
-    @apply inline-flex items-center justify-center rounded-full bg-mustard font-display text-asphalt;
-    box-shadow: inset 0 0 0 3px #111, 0 3px 0 0 #111;
-  }
+  .link { @apply font-semibold underline decoration-espresso/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-espresso; }
 }
+
+@keyframes pull-up {
+  from { clip-path: inset(0 0 0 100%); transform: translateX(8%); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.anim-pull-up { animation: pull-up 1.2s cubic-bezier(.16, .84, .3, 1) both; }
+.anim-rise { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
-
-/* neon roadside sign (footer) */
-.neon-text {
-  text-shadow: 0 0 4px #fff, 0 0 10px #ff5a66, 0 0 22px #D91A2A, 0 0 44px #D91A2A, 0 0 80px rgba(217,26,42,.6);
-  animation: neon-flicker 6s infinite;
-}
-.neon-amber { text-shadow: 0 0 6px rgba(235,179,56,.9), 0 0 18px rgba(235,179,56,.6); box-shadow: 0 0 12px rgba(235,179,56,.35), inset 0 0 10px rgba(235,179,56,.25); }
-.neon-bulb { box-shadow: 0 0 8px 2px rgba(235,179,56,.8); animation: bulb 1.8s infinite; }
-@keyframes neon-flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: .55; }
-}
-@keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-
-/* let an element run off the right edge of the viewport from inside .wrap */
-.bleed-right { margin-right: -1.25rem; }
-@media (min-width: 640px) { .bleed-right { margin-right: min(-2rem, calc((1240px - 100vw) / 2 - 2rem)); } }
