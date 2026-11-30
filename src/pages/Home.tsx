@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useEvents, useSettings } from '../lib/data'
 import { ukNow } from '../lib/status'
@@ -65,7 +65,7 @@ function Hero() {
 
 /* ---------------- Drinks ---------------- */
 function Drinks() {
-  const cans = CANS.filter((c) => c.photo)
+  const cans = CANS.filter((c) => c.name !== 'Mango Matcha')
   return (
     <section className="bg-steel py-20 sm:py-28">
       <div className="wrap">
@@ -81,8 +81,14 @@ function Drinks() {
         <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-pl-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
           {cans.map((c) => (
             <li key={c.name} className="w-[70vw] shrink-0 snap-start sm:w-auto">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-espresso">
-                <img src={c.photo} alt={c.name} loading="lazy" className="absolute left-1/2 top-5 h-[calc(100%-2.5rem)] w-auto max-w-none -translate-x-1/2 rounded-sm" />
+              <div className="grid aspect-[4/5] place-items-center rounded-md border border-dashed border-espresso/20 bg-white text-espresso-soft">
+                <div className="flex flex-col items-center gap-3">
+                  <svg width="34" height="64" viewBox="0 0 34 64" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <rect x="3" y="4" width="28" height="56" rx="5" />
+                    <path d="M3 10h28M3 54h28" />
+                  </svg>
+                  <span className="text-[14px]">Photo coming soon</span>
+                </div>
               </div>
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <h3 className="text-[21px] font-semibold leading-tight">{c.name}</h3>
@@ -262,31 +268,81 @@ function Catering() {
 }
 
 /* ---------------- Instagram ---------------- */
-const GRID = [
+type Post = { id: string; type: 'image' | 'video'; image?: string; video?: string; caption: string; url: string }
+
+// Shown until the Instagram feed is connected (INSTAGRAM_TOKEN in Vercel)
+const FALLBACK: Post[] = [
   ['/media/cans-stack.webp', 'Three cans stacked: Spanish latte, white chocolate matcha and iced mocha'],
   ['/media/can-night-1.webp', 'A matcha can held up against the van at night'],
   ['/media/cans-counter.webp', 'Iced lattes lined up on the van counter'],
   ['/media/can-night-2.webp', 'An iced latte can at night'],
   ['/media/van-event.webp', 'The van serving at an outdoor event'],
   ['/media/can-night-3.webp', 'A mocha can at night'],
-]
+].map(([image, caption], i) => ({ id: `f${i}`, type: 'image', image, caption, url: INSTAGRAM_URL }))
+
+function useInstagram() {
+  const [posts, set] = useState<Post[]>(FALLBACK)
+  useEffect(() => {
+    let live = true
+    fetch('/api/instagram')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && d?.posts?.length) set(d.posts.slice(0, 6))
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+  return posts
+}
+
+function Tile({ p }: { p: Post }) {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${p.type === 'video' ? 'Watch' : 'View'} on Instagram: ${p.caption || 'Espresso St post'}`}
+      className="group relative block aspect-[4/5] overflow-hidden rounded-md bg-steel"
+      onMouseEnter={() => setPlaying(true)}
+      onMouseLeave={() => setPlaying(false)}
+    >
+      {p.type === 'video' && p.video && playing ? (
+        <video src={p.video} poster={p.image} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+      ) : (
+        <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      )}
+      {p.type === 'video' && (
+        <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M3 1.5v11l9-5.5z" fill="currentColor" />
+          </svg>
+        </span>
+      )}
+    </a>
+  )
+}
 
 function Instagram() {
+  const posts = useInstagram()
   return (
     <section className="py-20 sm:py-28">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="h2">{INSTAGRAM_HANDLE}</h2>
+          <div>
+            <h2 className="h2">{INSTAGRAM_HANDLE}</h2>
+            <p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p>
+          </div>
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
             Follow on Instagram
           </a>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {GRID.map(([src, alt]) => (
-            <li key={src}>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-md">
-                <img src={src} alt={alt} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
-              </a>
+          {posts.map((p) => (
+            <li key={p.id}>
+              <Tile p={p} />
             </li>
           ))}
         </ul>
