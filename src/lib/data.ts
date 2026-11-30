@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
 /* ---------- business constants ---------- */
-export const CONTACT_EMAIL = 'esspressostreetltd@gmail.com' // TODO: confirm spelling with Ahmed
+export const CONTACT_EMAIL = 'espressostreetltd@gmail.com'
 export const INSTAGRAM_HANDLE = '@espressostreet_'
 export const INSTAGRAM_URL = 'https://www.instagram.com/espressostreet_/'
 export const TIKTOK_URL = 'https://www.tiktok.com/@espressostreet_'
