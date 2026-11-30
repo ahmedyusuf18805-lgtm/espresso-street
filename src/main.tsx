@@ -10,6 +10,8 @@ import Menu from './pages/Menu'
 import Shop from './pages/Shop'
 import Checkout from './pages/Checkout'
 import Story from './pages/Story'
+import { lazy, Suspense } from 'react'
+const Admin = lazy(() => import('./admin/Admin'))
 import { CartProvider } from './lib/cart'
 import { Wordmark } from './components/Layout'
 
@@ -33,6 +35,7 @@ createRoot(document.getElementById('root')!).render(
       <CartProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="menu" element={<Menu />} />

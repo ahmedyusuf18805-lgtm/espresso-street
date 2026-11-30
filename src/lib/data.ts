@@ -212,17 +212,18 @@ export type Product = {
   price: number | null // null = price not set yet ("Price TBC")
   image_url: string | null
   options: string[]
+  option_prices: Record<string, number>
   badge: string | null
   status: 'in_stock' | 'pre_order' | 'coming_soon' | 'sold_out'
   sort_order: number
 }
 
 export const SHOP: Product[] = [
-  { id: 'local-beans', name: 'Espresso St Signature Roast', description: 'The beans we pour from the van, roasted for espresso and milk drinks.', price: null, image_url: null, options: ['250g', '1kg'], badge: 'House blend', status: 'coming_soon', sort_order: 1 },
-  { id: 'local-matcha', name: 'Ceremonial Grade Uji Matcha', description: 'The same ceremonial matcha that goes into our layered cans.', price: null, image_url: null, options: ['50g', '100g'], badge: 'Ceremonial', status: 'coming_soon', sort_order: 2 },
-  { id: 'local-tee', name: 'Heavyweight Barista Tee', description: 'Heavyweight cotton with the Espresso St wordmark.', price: null, image_url: null, options: ['S', 'M', 'L', 'XL'], badge: 'Merch', status: 'coming_soon', sort_order: 3 },
-  { id: 'local-tumbler', name: 'Espresso St Cold-Drink Tumbler', description: 'Clear branded can-style tumbler for iced drinks at home.', price: null, image_url: null, options: ['16oz'], badge: 'Merch', status: 'coming_soon', sort_order: 4 },
-  { id: 'local-cap', name: 'Embroidered Van Cap', description: 'Dad cap with our red HY van embroidered on the front.', price: null, image_url: '/media/cap-black.webp', options: ['Black', 'Cream'], badge: 'Merch', status: 'coming_soon', sort_order: 5 },
+  { id: 'local-beans', name: 'Espresso St Signature Roast', description: 'The beans we pour from the van, roasted for espresso and milk drinks.', price: null, image_url: null, options: ['250g', '1kg'], option_prices: {}, badge: 'House blend', status: 'coming_soon', sort_order: 1 },
+  { id: 'local-matcha', name: 'Ceremonial Grade Uji Matcha', description: 'The same ceremonial matcha that goes into our layered cans.', price: null, image_url: null, options: ['50g', '100g'], option_prices: {}, badge: 'Ceremonial', status: 'coming_soon', sort_order: 2 },
+  { id: 'local-tee', name: 'Heavyweight Barista Tee', description: 'Heavyweight cotton with the Espresso St wordmark.', price: null, image_url: null, options: ['S', 'M', 'L', 'XL'], option_prices: {}, badge: 'Merch', status: 'coming_soon', sort_order: 3 },
+  { id: 'local-tumbler', name: 'Espresso St Cold-Drink Tumbler', description: 'Clear branded can-style tumbler for iced drinks at home.', price: null, image_url: null, options: ['16oz'], option_prices: {}, badge: 'Merch', status: 'coming_soon', sort_order: 4 },
+  { id: 'local-cap', name: 'Embroidered Van Cap', description: 'Dad cap with our red HY van embroidered on the front.', price: null, image_url: '/media/cap-black.webp', options: ['Black', 'Cream'], option_prices: {}, badge: 'Merch', status: 'coming_soon', sort_order: 5 },
 ]
 
 export function useShop() {
@@ -232,7 +233,7 @@ export function useShop() {
     let live = true
     supabase
       .from('shop_products')
-      .select('id,name,description,price,image_url,options,badge,status,sort_order')
+      .select('id,name,description,price,image_url,options,option_prices,badge,status,sort_order')
       .order('sort_order')
       .then(({ data, error }) => {
         if (live && !error && data?.length) set(data.map((r) => ({ ...r, price: r.price == null ? null : Number(r.price) })) as Product[])
@@ -242,4 +243,15 @@ export function useShop() {
     }
   }, [])
   return rows
+}
+
+/** Price for a chosen option, falling back to the product's base price. */
+export const priceFor = (p: Product, opt: string | null) => {
+  const v = opt != null ? p.option_prices?.[opt] : undefined
+  return v != null ? Number(v) : p.price
+}
+/** Lowest price across options (for "from £x"). */
+export const fromPrice = (p: Product) => {
+  const all = [p.price, ...Object.values(p.option_prices ?? {}).map(Number)].filter((x): x is number => x != null && !isNaN(x))
+  return all.length ? Math.min(...all) : null
 }

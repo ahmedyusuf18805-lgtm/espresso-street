@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
-import { INSTAGRAM_URL, useShop, type Product } from '../lib/data'
+import { INSTAGRAM_URL, fromPrice, priceFor, useShop, type Product } from '../lib/data'
 import { useCart } from '../lib/cart'
 import { cn, gbp } from '../lib/utils'
 import Polaroid from '../components/Polaroid'
@@ -13,7 +13,7 @@ const STATUS: Record<Product['status'], { label: string; cls: string }> = {
   sold_out: { label: 'Sold out', cls: 'bg-steel text-espresso-soft' },
 }
 
-const buyable = (p: Product) => p.price != null && (p.status === 'in_stock' || p.status === 'pre_order')
+const buyable = (p: Product, opt: string | null) => priceFor(p, opt) != null && (p.status === 'in_stock' || p.status === 'pre_order')
 
 function Placeholder() {
   return (
@@ -52,7 +52,7 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
           <h2 id="pd-title" className="mt-4 text-[33px] font-semibold leading-tight">
             {p.name}
           </h2>
-          <p className="mt-2 font-hand text-[26px] text-red">{p.price != null ? gbp(p.price) : 'Price TBC'}</p>
+          <p className="mt-2 font-hand text-[26px] text-red">{priceFor(p, opt) != null ? gbp(priceFor(p, opt)) : 'Price TBC'}</p>
           {p.description && <p className="mt-4 text-espresso-soft">{p.description}</p>}
 
           {p.options.length > 1 && (
@@ -70,12 +70,12 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
           )}
 
           <div className="mt-auto pt-8">
-            {buyable(p) ? (
+            {buyable(p, opt) ? (
               <div className="flex flex-wrap items-center gap-3">
                 <QtyStepper value={qty} onChange={(n) => setQty(Math.max(1, n))} label={p.name} />
                 <button
                   onClick={() => {
-                    add({ id: p.id, name: p.name, option: p.options.length > 1 ? opt : null, price: p.price!, image: p.image_url }, qty)
+                    add({ id: p.id, name: p.name, option: p.options.length > 1 ? opt : null, price: priceFor(p, opt)!, image: p.image_url }, qty)
                     onClose()
                     setOpen(true)
                   }}
@@ -119,7 +119,7 @@ export default function Shop() {
             const s = STATUS[p.status]
             return (
               <li key={p.id}>
-                <button onClick={() => setActive(p)} className="group block w-full text-left" aria-label={`${p.name}, ${p.price != null ? gbp(p.price) : 'price to be confirmed'}, ${s.label}`}>
+                <button onClick={() => setActive(p)} className="group block w-full text-left" aria-label={`${p.name}, ${fromPrice(p) != null ? gbp(fromPrice(p)) : 'price to be confirmed'}, ${s.label}`}>
                   <Polaroid tilt={[-1.4, 1, -0.6][i % 3]} caption={p.name}>
                     <div className="relative aspect-square">
                       {p.image_url ? <img src={p.image_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <Placeholder />}
@@ -128,7 +128,7 @@ export default function Shop() {
                   </Polaroid>
                   <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
                     <span className="text-[15px] text-espresso-soft">{p.options.join(' · ')}</span>
-                    <span className="font-hand text-[21px] text-red">{p.price != null ? gbp(p.price) : 'Price TBC'}</span>
+                    <span className="font-hand text-[21px] text-red">{fromPrice(p) != null ? `${Object.keys(p.option_prices ?? {}).length > 1 ? 'from ' : ''}${gbp(fromPrice(p))}` : 'Price TBC'}</span>
                   </div>
                 </button>
               </li>
