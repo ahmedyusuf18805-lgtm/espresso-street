@@ -37,14 +37,14 @@ function Item({ m }: { m: MenuItem }) {
           )}
         </h3>
         <span className="mb-1.5 flex-1 border-b border-dotted border-espresso/30" aria-hidden="true" />
-        <span className="text-[19px] font-semibold tabular-nums">{price(m.price)}</span>
+        <span className="font-hand text-[21px] leading-none text-red">{price(m.price)}</span>
       </div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] text-espresso-soft">
         {m.description && <span>{m.description}</span>}
-        {both && <span className="whitespace-nowrap text-espresso/55">Hot or iced</span>}
+        {both && <span className="whitespace-nowrap font-hand text-[15px] text-espresso/60">hot or iced</span>}
         {!m.is_available && <span className="font-semibold text-espresso">Not available today</span>}
       </div>
-      {m.note && <p className="mt-1 -rotate-1 font-marker text-[16px] text-red">{m.note}</p>}
+      {m.note && <p className="mt-1.5 -rotate-1 font-hand text-[17px] text-espresso">{m.note}</p>}
     </li>
   )
 }
@@ -66,6 +66,7 @@ export default function Menu() {
     <>
       <section className="wrap grid items-end gap-10 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-20">
         <div>
+          <p className="mb-3 -rotate-2 font-hand text-[24px] text-red">Poured from the hatch</p>
           <h1 className="display text-[65px] sm:text-[81px] xl:text-[101px]">The menu</h1>
           <p className="lead mt-4">
             Everything we pour from the hatch. Espresso is pulled on our La Marzocco Linea Mini, and every signature and matcha comes hot or
@@ -101,7 +102,7 @@ export default function Menu() {
             ))}
           </nav>
           <p className="ml-auto hidden items-center gap-2 text-[14px] text-espresso-soft sm:flex">
-            <Star /> Our favourites
+            <Star /> <span className="font-hand text-[17px] text-espresso">Our favourites</span>
           </p>
         </div>
       </div>
@@ -112,7 +113,7 @@ export default function Menu() {
             <div key={g.id} id={g.id} className="scroll-mt-36">
               <div className="flex items-baseline justify-between gap-4 border-b-2 border-espresso pb-2">
                 <h2 className="display text-[52px] sm:text-[65px]">{g.label}</h2>
-                {g.note && <span className="text-[14px] text-espresso-soft">{g.note}</span>}
+                {g.note && <span className="-rotate-2 font-hand text-[18px] text-red">{g.note}</span>}
               </div>
               <ul className="divide-y divide-steel-line">
                 {g.items.map((m) => (
@@ -142,7 +143,7 @@ export default function Menu() {
                 <li key={m.id}>
                   {m.name}
                   {m.description && <span className="text-espresso-soft"> ({m.description.toLowerCase()})</span>}{' '}
-                  <span className="font-semibold tabular-nums">{price(m.price, true)}</span>
+                  <span className="font-hand text-[19px] text-red">{price(m.price, true)}</span>
                 </li>
               ))}
             </ul>

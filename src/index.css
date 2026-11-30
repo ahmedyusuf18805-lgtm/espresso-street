@@ -6,6 +6,12 @@
   Type scale (1.25 ratio from 17px body):
   13.6 · 17 · 21 · 26.5 · 33 · 41.5 · 52 · 65 · 81 · 101 · 127
 */
+@font-face {
+  font-family: 'Hate Your Writing';
+  src: url('/fonts/hate-your-writing.woff2') format('woff2'), url('/fonts/hate-your-writing.ttf') format('truetype');
+  font-display: swap;
+}
+
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { @apply bg-milk font-sans text-espresso antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; }

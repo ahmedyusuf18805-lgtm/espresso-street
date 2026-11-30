@@ -13,6 +13,9 @@ export default {
       fontFamily: {
         display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
         marker: ['"Permanent Marker"', 'cursive'],
+        // Brand handwriting font. Drop the licensed file at public/fonts/hate-your-writing.woff2
+        // and it takes over automatically; Permanent Marker stands in until then.
+        hand: ['"Hate Your Writing"', '"Permanent Marker"', 'cursive'],
         sans: ['Archivo', 'system-ui', 'sans-serif'],
       },
       maxWidth: { site: '1200px', prose: '62ch' },

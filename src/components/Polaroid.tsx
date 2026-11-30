@@ -29,7 +29,7 @@ export default function Polaroid({
     >
       <div className="overflow-hidden bg-steel">{children}</div>
       {caption ? (
-        <figcaption className={cn('font-marker leading-tight text-espresso', small ? 'pt-2 text-[15px]' : 'pt-3 text-[19px] sm:pt-4 sm:text-[21px]')}>{caption}</figcaption>
+        <figcaption className={cn('font-hand leading-tight text-espresso', small ? 'pt-2 text-[15px]' : 'pt-3 text-[19px] sm:pt-4 sm:text-[21px]')}>{caption}</figcaption>
       ) : (
         !small && <div className="h-8 sm:h-10" aria-hidden="true" />
       )}
