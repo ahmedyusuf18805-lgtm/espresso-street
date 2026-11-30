@@ -236,6 +236,9 @@ function Story() {
               off-grid battery system. It runs silent, with no generator, wherever we park it.
             </p>
           </div>
+          <Link to="/story" className="link mt-8 inline-block text-[17px]">
+            Read the story of our van
+          </Link>
         </div>
       </div>
     </section>

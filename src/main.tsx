@@ -9,6 +9,7 @@ import Catering from './pages/Catering'
 import Menu from './pages/Menu'
 import Shop from './pages/Shop'
 import Checkout from './pages/Checkout'
+import Story from './pages/Story'
 import { CartProvider } from './lib/cart'
 import { Wordmark } from './components/Layout'
 
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="catering" element={<Catering />} />
             <Route path="shop" element={<Shop />} />
             <Route path="checkout" element={<Checkout />} />
+            <Route path="story" element={<Story />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

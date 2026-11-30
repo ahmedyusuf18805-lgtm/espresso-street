@@ -31,6 +31,7 @@ const NAV = [
   { to: '/menu', label: 'Menu' },
   { to: '/#find', label: 'Find us' },
   { to: '/catering', label: 'Catering' },
+  { to: '/story', label: 'Our story' },
   { to: '/shop', label: 'Shop' },
 ]
 
@@ -119,7 +120,7 @@ function Footer() {
           <Link to="/menu" className="hover:text-white">Menu</Link>
           <Link to="/catering" className="hover:text-white">Event catering</Link>
           <Link to="/shop" className="hover:text-white">Shop</Link>
-          <Link to="/#story" className="hover:text-white">Our story</Link>
+          <Link to="/story" className="hover:text-white">Our story</Link>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <h2 className="mb-2 font-semibold text-white">Contact</h2>
