@@ -7,21 +7,10 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Catering from './pages/Catering'
 import Menu from './pages/Menu'
+import Shop from './pages/Shop'
+import Checkout from './pages/Checkout'
+import { CartProvider } from './lib/cart'
 import { Wordmark } from './components/Layout'
-
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <section className="wrap grid min-h-[60vh] place-items-center py-24 text-center">
-      <div>
-        <h1 className="display text-[81px]">{title}</h1>
-        <p className="mx-auto mt-3 max-w-md text-espresso-soft">This page is being built in the next stage.</p>
-        <Link to="/" className="btn btn-red mt-8">
-          Back to the homepage
-        </Link>
-      </div>
-    </section>
-  )
-}
 
 function NotFound() {
   return (
@@ -40,17 +29,20 @@ function NotFound() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
+      <CartProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="menu" element={<Menu />} />
             <Route path="catering" element={<Catering />} />
-            <Route path="shop" element={<ComingSoon title="The Shop" />} />
+            <Route path="shop" element={<Shop />} />
+            <Route path="checkout" element={<Checkout />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>
+      </CartProvider>
     </MotionConfig>
   </StrictMode>,
 )

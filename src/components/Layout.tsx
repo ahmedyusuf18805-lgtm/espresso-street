@@ -4,6 +4,7 @@ import { Menu as MenuIcon, X } from 'lucide-react'
 import { useSettings, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, COMPANY } from '../lib/data'
 import { useStatus } from '../lib/status'
 import { cn } from '../lib/utils'
+import { BasketButton, BasketDrawer } from './Basket'
 
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -65,10 +66,13 @@ function Header() {
             ),
           )}
         </nav>
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <BasketButton />
+        </div>
         <Link to="/catering#book" className="btn btn-red hidden h-10 px-5 text-[15px] lg:inline-flex">
           Book the van
         </Link>
-        <button className="-mr-2 ml-auto grid h-11 w-11 place-items-center lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button className="-mr-2 grid h-11 w-11 place-items-center lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? <X size={22} /> : <MenuIcon size={22} />}
         </button>
       </div>
@@ -157,6 +161,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <BasketDrawer />
     </>
   )
 }
