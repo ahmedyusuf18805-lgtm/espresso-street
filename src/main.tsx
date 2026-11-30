@@ -6,6 +6,7 @@ import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Catering from './pages/Catering'
+import Menu from './pages/Menu'
 import { Wordmark } from './components/Layout'
 
 function ComingSoon({ title }: { title: string }) {
@@ -43,7 +44,7 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="menu" element={<ComingSoon title="The Menu" />} />
+            <Route path="menu" element={<Menu />} />
             <Route path="catering" element={<Catering />} />
             <Route path="shop" element={<ComingSoon title="The Shop" />} />
             <Route path="*" element={<NotFound />} />

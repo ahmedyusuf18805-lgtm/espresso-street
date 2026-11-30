@@ -145,3 +145,61 @@ export function useEvents(limit = 6) {
   }, [limit])
   return rows
 }
+
+/* ---------- menu (fallback mirrors the Supabase seed from the A2 menu) ---------- */
+export const CATEGORIES: { id: MenuItem['category']; label: string; note?: string }[] = [
+  { id: 'classics', label: 'Classics' },
+  { id: 'signature', label: 'Signatures', note: 'Hot or iced' },
+  { id: 'matcha', label: 'Matcha', note: 'Hot or iced, ceremonial grade' },
+  { id: 'tea', label: 'Tea' },
+  { id: 'extras', label: 'Extras' },
+]
+
+let _n = 0
+const mi = (category: MenuItem['category'], name: string, price: number, description: string | null, temps: ('hot' | 'iced')[], is_signature = false, note: string | null = null): MenuItem => ({
+  id: `local-${++_n}`, category, name, price, description, temps, note, is_signature, is_available: true, sort_order: _n,
+})
+export const MENU: MenuItem[] = [
+  mi('classics', 'Espresso', 2.7, 'Double shot, pulled on the Linea Mini', ['hot']),
+  mi('classics', 'Macchiato', 3.0, 'Espresso marked with foam', ['hot']),
+  mi('classics', 'Cortado', 3.3, 'Equal parts espresso and silky milk', ['hot']),
+  mi('classics', 'Flat White', 3.8, 'Double shot, velvety microfoam', ['hot']),
+  mi('classics', 'Americano', 3.2, 'Espresso lengthened with hot water', ['hot', 'iced']),
+  mi('classics', 'Latte', 3.9, 'Espresso and steamed milk', ['hot', 'iced']),
+  mi('classics', 'Cappuccino', 3.9, 'Espresso under a cloud of foam', ['hot']),
+  mi('signature', 'Dirty Chaii', 4.9, 'Spiced chai with a shot of espresso', ['hot', 'iced'], true),
+  mi('signature', 'Spanish Latte', 5.0, 'Espresso layered over sweet condensed milk and chilled whole milk', ['hot', 'iced'], true, 'Crowd favourite'),
+  mi('signature', 'Pistachio Latte', 4.9, 'Nutty, creamy and a little sweet', ['hot', 'iced']),
+  mi('signature', 'Honeycomb Latte', 5.0, 'Golden honeycomb syrup, double espresso, cold milk', ['hot', 'iced'], true),
+  mi('signature', 'Mocha', 4.8, 'Dark chocolate, double espresso, milk', ['hot', 'iced']),
+  mi('signature', 'White Mocha', 4.8, 'White chocolate and espresso', ['hot', 'iced']),
+  mi('signature', 'Hot Chocolate', 4.0, 'Rich and velvety', ['hot']),
+  mi('matcha', 'Vanilla Matcha', 5.5, 'Ceremonial matcha with vanilla', ['hot', 'iced']),
+  mi('matcha', 'Street Matcha', 5.5, 'Our house matcha', ['hot', 'iced'], true),
+  mi('matcha', 'White Chocolate Matcha', 5.5, 'Ceremonial Uji matcha over white chocolate milk cream', ['hot', 'iced'], true, 'Super smooth'),
+  mi('matcha', 'Mango Matcha', 5.5, 'Mango purée base, creamy milk, ceremonial matcha on top', ['hot', 'iced'], false, 'Summer hit'),
+  mi('tea', 'English Breakfast', 2.5, null, ['hot']),
+  mi('tea', 'Karak Tea (Large)', 3.0, 'Strong, spiced and milky', ['hot']),
+  mi('extras', 'Extra Shot', 1.2, null, ['hot', 'iced']),
+  mi('extras', 'Alternative Milk', 0.4, 'Oat or almond', ['hot', 'iced']),
+  mi('extras', 'Syrups', 0.5, null, ['hot', 'iced']),
+]
+
+export function useMenu() {
+  const [rows, set] = useState<MenuItem[]>(MENU)
+  useEffect(() => {
+    if (!supabase) return
+    let live = true
+    supabase
+      .from('menu_items')
+      .select('id,category,name,price,description,temps,note,is_signature,is_available,sort_order')
+      .order('sort_order')
+      .then(({ data, error }) => {
+        if (live && !error && data?.length) set(data.map((r) => ({ ...r, price: Number(r.price) })) as MenuItem[])
+      })
+    return () => {
+      live = false
+    }
+  }, [])
+  return rows
+}
