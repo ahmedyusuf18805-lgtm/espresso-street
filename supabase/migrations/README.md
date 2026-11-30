@@ -16,3 +16,10 @@ Add an admin after creating their login (Authentication → Users):
 insert into public.admins (user_id, email)
 select id, email from auth.users where email = 'name@example.com';
 ```
+
+## Enquiry emails
+4. `admin_email_allowlist` — `private.admin_emails` (espressostreetltd@gmail.com) auto-added to `admins` once its account is confirmed.
+5. `enquiry_email_notifications` — `notified_at` column + trigger that calls the `notify-enquiry` Edge Function (pg_net) for each new enquiry.
+
+Edge Function `notify-enquiry` emails the enquiry to espressostreetltd@gmail.com via Resend (reply-to = customer).
+Needs the secret `RESEND_API_KEY` (Supabase → Edge Functions → Secrets). Without it, enquiries are saved but not emailed.

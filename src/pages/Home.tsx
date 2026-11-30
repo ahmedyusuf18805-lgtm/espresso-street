@@ -4,6 +4,7 @@ import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useEvents, useSettings
 import { ukNow } from '../lib/status'
 import { cn, gbp } from '../lib/utils'
 import { Status } from '../components/Layout'
+import Polaroid from '../components/Polaroid'
 
 const hrs = (h: string) => h.replace(' - ', '–')
 
@@ -79,22 +80,23 @@ function Drinks() {
           </Link>
         </div>
         <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-pl-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {cans.map((c) => (
-            <li key={c.name} className="w-[70vw] shrink-0 snap-start sm:w-auto">
-              <div className="grid aspect-[4/5] place-items-center rounded-md border border-dashed border-espresso/20 bg-white text-espresso-soft">
-                <div className="flex flex-col items-center gap-3">
-                  <svg width="34" height="64" viewBox="0 0 34 64" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <rect x="3" y="4" width="28" height="56" rx="5" />
-                    <path d="M3 10h28M3 54h28" />
-                  </svg>
-                  <span className="text-[14px]">Photo coming soon</span>
+          {cans.map((c, i) => (
+            <li key={c.name} className="w-[70vw] shrink-0 snap-start py-3 sm:w-auto">
+              <Polaroid tilt={[-1.5, 1.2, -0.8, 1.6][i % 4]} caption={<h3>{c.name}</h3>}>
+                <div className="grid aspect-[4/5] place-items-center text-espresso-soft">
+                  <div className="flex flex-col items-center gap-3">
+                    <svg width="34" height="64" viewBox="0 0 34 64" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <rect x="3" y="4" width="28" height="56" rx="5" />
+                      <path d="M3 10h28M3 54h28" />
+                    </svg>
+                    <span className="text-[14px]">Photo coming soon</span>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h3 className="text-[21px] font-semibold leading-tight">{c.name}</h3>
+              </Polaroid>
+              <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
+                <p className="text-[15px] leading-snug text-espresso-soft">{c.description}</p>
                 <span className="text-[17px] font-semibold tabular-nums">{gbp(c.price)}</span>
               </div>
-              <p className="mt-1 text-[15px] leading-snug text-espresso-soft">{c.description}</p>
             </li>
           ))}
         </ul>
@@ -107,7 +109,8 @@ function Drinks() {
 function MapPanel() {
   const [show, setShow] = useState(false)
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-steel lg:aspect-auto lg:h-full lg:min-h-[420px]">
+    <Polaroid tilt={1.2} caption="Victoria Park Road, every weekend" className="self-start">
+    <div className="relative aspect-[4/3] overflow-hidden">
       {show ? (
         <iframe
           title="Map of Victoria Park Road, Leicester"
@@ -131,6 +134,7 @@ function MapPanel() {
         </>
       )}
     </div>
+    </Polaroid>
   )
 }
 
@@ -218,7 +222,9 @@ function Story() {
   return (
     <section id="story" className="bg-steel py-20 sm:py-28">
       <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <img src="/media/van-sky.webp" alt="The Espresso St van parked outside on a sunny day, hatch open" loading="lazy" className="aspect-[4/5] w-full rounded-md object-cover" />
+        <Polaroid tilt={-2} caption="The HY, rebuilt by hand" className="mx-auto w-full max-w-[480px]">
+          <img src="/media/van-sky.webp" alt="The Espresso St van parked outside on a sunny day, hatch open" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        </Polaroid>
         <div>
           <h2 className="h2">Two apprentices and a French classic</h2>
           <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
@@ -246,7 +252,11 @@ function Catering() {
   return (
     <section className="bg-red text-white">
       <div className="grid lg:grid-cols-2">
-        <img src="/media/cans-bench.webp" alt="Three Espresso St cans on a bench beside the van" loading="lazy" className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
+        <div className="grid place-items-center px-5 pt-16 sm:px-12 lg:py-24">
+          <Polaroid tilt={-2.5} caption="Iced cans, ready for your guests" className="w-full max-w-[460px]">
+            <img src="/media/cans-bench.webp" alt="Three Espresso St cans on a bench beside the van" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          </Polaroid>
+        </div>
         <div className="px-5 py-16 sm:px-12 lg:px-16 lg:py-24">
           <h2 className="h2">Bring the van to your event</h2>
           <p className="mt-4 max-w-prose text-[19px] text-white/85">Weddings, car shows, brand launches, corporate days and private parties.</p>
@@ -305,7 +315,7 @@ function Tile({ p }: { p: Post }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`${p.type === 'video' ? 'Watch' : 'View'} on Instagram: ${p.caption || 'Espresso St post'}`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-md bg-steel"
+      className="group relative block aspect-[4/5] overflow-hidden bg-steel"
       onMouseEnter={() => setPlaying(true)}
       onMouseLeave={() => setPlaying(false)}
     >
@@ -339,10 +349,12 @@ function Instagram() {
             Follow on Instagram
           </a>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {posts.map((p) => (
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+          {posts.map((p, i) => (
             <li key={p.id}>
-              <Tile p={p} />
+              <Polaroid small tilt={[-1.2, 0.8, -0.5, 1.1, -0.9, 0.6][i % 6]} className="pb-7 sm:pb-9">
+                <Tile p={p} />
+              </Polaroid>
             </li>
           ))}
         </ul>

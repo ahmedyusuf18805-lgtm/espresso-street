@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/data'
 import { cn } from '../lib/utils'
+import Polaroid from '../components/Polaroid'
 
 const EVENT_TYPES = ['Wedding', 'Car show or supercar meet', 'Corporate event', 'Brand activation', 'Festival', 'Private party', 'Other']
 
@@ -222,13 +223,15 @@ export default function Catering() {
             Get a quote
           </a>
         </div>
-        <img
-          src="/media/van-event.webp"
-          alt="The Espresso St van serving guests at an outdoor event"
-          className="aspect-[4/3] w-full rounded-md object-cover lg:aspect-[5/4]"
-          width={1100}
-          height={640}
-        />
+        <Polaroid tilt={1.8} caption="Serving the crowd" className="mx-auto w-full max-w-[560px]">
+          <img
+            src="/media/van-event.webp"
+            alt="The Espresso St van serving guests at an outdoor event"
+            className="aspect-[4/3] w-full object-cover"
+            width={1100}
+            height={640}
+          />
+        </Polaroid>
       </section>
 
       {/* facts */}
