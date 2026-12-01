@@ -23,3 +23,8 @@ select id, email from auth.users where email = 'name@example.com';
 
 Edge Function `notify-enquiry` emails the enquiry to espressostreetltd@gmail.com via Resend (reply-to = customer).
 Needs the secret `RESEND_API_KEY` (Supabase → Edge Functions → Secrets). Without it, enquiries are saved but not emailed.
+
+## site_metrics_and_orders, tighten_metrics_grants
+- `site_visits`: cookie-free visit log (random in-memory tab id, path, referrer site, device). Anonymous insert only; admins read.
+- `orders` / `order_items`: filled by the Stripe webhook (service role) once payments go live. Admins read/update.
+- `admin_overview(range_days)`: security invoker; admins only; powers the admin Overview tab.
