@@ -1,3 +1,4 @@
+import { useVisitTracking } from '../lib/track'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -171,6 +172,7 @@ function RouteFade() {
 }
 
 function ScrollManager() {
+  useVisitTracking()
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {

@@ -1,15 +1,17 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
-import { CalendarDays, Coffee, Inbox, LogOut, ShoppingBag, ToggleRight } from 'lucide-react'
+import { BarChart3, CalendarDays, Coffee, Inbox, LogOut, ShoppingBag, ToggleRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { CONTACT_EMAIL } from '../lib/data'
 import { cn } from '../lib/utils'
 import { Wordmark } from '../components/Layout'
 import { EventsPanel, LeadsPanel, MenuPanel, ShopPanel, StatusPanel } from './panels'
 import { input } from './ui'
+import { OverviewPanel } from './Overview'
 
 const TABS = [
+  { id: 'overview', label: 'Overview', icon: BarChart3, Panel: OverviewPanel },
   { id: 'leads', label: 'Enquiries', icon: Inbox, Panel: LeadsPanel },
   { id: 'status', label: 'Status & hours', icon: ToggleRight, Panel: StatusPanel },
   { id: 'events', label: 'Pop-ups & events', icon: CalendarDays, Panel: EventsPanel },
@@ -115,7 +117,7 @@ export default function Admin() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
   const [recovering, setRecovering] = useState(false)
-  const [tab, setTab] = useState<TabId>(() => (TABS.find((t) => `#${t.id}` === window.location.hash)?.id ?? 'leads') as TabId)
+  const [tab, setTab] = useState<TabId>(() => (TABS.find((t) => `#${t.id}` === window.location.hash)?.id ?? 'overview') as TabId)
 
   useEffect(() => {
     document.title = 'Admin · Espresso St'
@@ -145,6 +147,16 @@ export default function Admin() {
       .maybeSingle()
       .then(({ data }) => setIsAdmin(!!data))
   }, [session])
+
+  useEffect(() => {
+    // links like <a href="#leads"> inside a panel switch tabs
+    const onHash = () => {
+      const t = TABS.find((x) => `#${x.id}` === window.location.hash)
+      if (t) setTab(t.id as TabId)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   useEffect(() => {
     history.replaceState(null, '', `#${tab}`)
