@@ -286,11 +286,11 @@ export default function Catering() {
             ['Silent battery power', 'We set up right next to your guests without noise or fumes.'],
             ['Based in Leicester', 'Across the Midlands as standard, and anywhere in the UK on request.'],
             ['Priced for your event', 'Every quote is itemised and based on location, hours and guest count.'],
-          ].map(([t, d]) => (
-            <div key={t}>
+          ].map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.12}>
               <dt className="text-[19px] font-semibold">{t}</dt>
               <dd className="mt-1 text-espresso-soft">{d}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </section>
@@ -349,13 +349,15 @@ export default function Catering() {
           <RevealHeading className="h2">Good to know</RevealHeading>
           <div className="border-t border-steel-line">
             {FAQ.map((f) => (
-              <details key={f.q} className="group border-b border-steel-line">
+              <Reveal key={f.q}>
+              <details className="group border-b border-steel-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[19px] font-semibold [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <Plus size={20} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-45" />
                 </summary>
                 <p className="-mt-1 max-w-prose pb-5 text-espresso-soft">{f.a}</p>
               </details>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -366,9 +368,11 @@ export default function Catering() {
         <div className="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <RevealHeading className="h2">Book the van</RevealHeading>
-            <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
-            {PRICE_FROM && <p className="mt-4 text-[19px] font-semibold">{PRICE_FROM}</p>}
-            <div className="mt-10 border-t border-steel-line pt-6">
+            <Reveal>
+              <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
+              {PRICE_FROM && <p className="mt-4 text-[19px] font-semibold">{PRICE_FROM}</p>}
+            </Reveal>
+            <Reveal className="mt-10 border-t border-steel-line pt-6">
               <h3 className="text-[19px] font-semibold">Prefer to talk?</h3>
               <p className="mt-2 text-espresso-soft">
                 Email{' '}
@@ -381,9 +385,11 @@ export default function Catering() {
                 </a>
                 .
               </p>
-            </div>
+            </Reveal>
           </div>
-          <BookingForm />
+          <Reveal>
+            <BookingForm />
+          </Reveal>
         </div>
       </section>
       <StickyBook />

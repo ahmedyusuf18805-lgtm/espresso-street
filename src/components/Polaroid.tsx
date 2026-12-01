@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useScrollReveal } from './Motion'
 import { cn } from '../lib/utils'
 
 /**
@@ -24,24 +25,30 @@ export default function Polaroid({
   immediate?: boolean
 }) {
   const reduce = useReducedMotion()
-  const end = { opacity: 1, y: 0, scale: 1, rotate: tilt }
+  const [ref, inView] = useScrollReveal()
+  const shown = immediate || inView
+  const EASE = [0.22, 1, 0.36, 1] as const
+  const delay = immediate ? 0.35 : 0
   return (
     <motion.figure
+      ref={ref as never}
       className={cn(
         'polaroid relative bg-white shadow-[0_1px_2px_rgba(36,23,15,.12),0_18px_36px_-18px_rgba(36,23,15,.45)]',
         small ? 'p-2 pb-2' : 'p-3 pb-3 sm:p-4 sm:pb-4',
         className,
       )}
-      initial={reduce ? { rotate: tilt } : { opacity: 0, y: 90, scale: 0.92, rotate: -tilt * 2 }}
-      {...(immediate ? { animate: end } : { whileInView: end, viewport: { once: true, margin: '0px 0px -15% 0px' } })}
+      initial={reduce ? { rotate: tilt } : 'hidden'}
+      animate={reduce ? { rotate: tilt } : shown ? 'shown' : 'hidden'}
+      variants={{
+        hidden: { opacity: 0, y: 90, scale: 0.92, rotate: -tilt * 2, transition: { duration: 0 } },
+        shown: { opacity: 1, y: 0, scale: 1, rotate: tilt, transition: { duration: 1.3, delay, ease: EASE } },
+      }}
       whileHover={{ rotate: 0, transition: { duration: 0.3 } }}
-      transition={{ duration: 1.3, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="overflow-hidden bg-steel">
         <motion.div
           initial={reduce ? false : { scale: 1.18 }}
-          {...(immediate ? { animate: { scale: 1 } } : { whileInView: { scale: 1 }, viewport: { once: true, margin: '0px 0px -15% 0px' } })}
-          transition={{ duration: 1.6, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
+          animate={reduce ? undefined : shown ? { scale: 1, transition: { duration: 1.6, delay, ease: EASE } } : { scale: 1.18, transition: { duration: 0 } }}
         >
           {children}
         </motion.div>

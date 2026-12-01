@@ -1,14 +1,13 @@
 import { usePageMeta } from '../lib/meta'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useEvents, useSettings } from '../lib/data'
-import { ukNow } from '../lib/status'
-import { cn, gbp } from '../lib/utils'
+import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useSettings } from '../lib/data'
+import { gbp } from '../lib/utils'
 import { Status } from '../components/Layout'
 import { Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
+import MapPanel from '../components/MapPanel'
 
-const hrs = (h: string) => h.replace(' - ', '–')
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -30,9 +29,9 @@ function Hero() {
             <Link to="/catering#book" className="btn btn-red h-14 w-full px-8 text-[17px] sm:w-auto">
               Book the van
             </Link>
-            <a href="#find" className="btn btn-line h-14 w-full px-7 text-[17px] sm:w-auto">
+            <Link to="/find" className="btn btn-line h-14 w-full px-7 text-[17px] sm:w-auto">
               Find the van
-            </a>
+            </Link>
           </div>
           <p className="anim-rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]" style={{ animationDelay: '.9s' }}>
             <Status className="text-[15px] lg:hidden" />
@@ -64,9 +63,9 @@ function Drinks() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <RevealHeading className="h2">Iced, layered, sealed</RevealHeading>
-            <Reveal delay={0.1}><p className="lead mt-4">Our signature drinks come in clear cans, so you can see every layer before the first sip.</p></Reveal>
+            <Reveal><p className="lead mt-4">Our signature drinks come in clear cans, so you can see every layer before the first sip.</p></Reveal>
           </div>
-          <Reveal delay={0.2}>
+          <Reveal>
             <Link to="/menu" className="link">
               See the full menu
             </Link>
@@ -93,128 +92,34 @@ function Drinks() {
 }
 
 /* ---------------- Find us ---------------- */
-function MapPanel() {
-  const [show, setShow] = useState(false)
-  return (
-    <div className="relative aspect-[4/3] self-start overflow-hidden rounded-md border border-steel-line bg-steel">
-      {show ? (
-        <iframe
-          title="Map of Victoria Park Road, Leicester"
-          src="https://www.google.com/maps?q=Victoria+Park+Road,+Leicester&z=15&output=embed"
-          className="absolute inset-0 h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      ) : (
-        <>
-          {/* a stylised street grid, so it reads as "map" before anything loads from Google */}
-          <svg className="absolute inset-0 h-full w-full text-white" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="300" fill="#E4E7EA" />
-            <path d="M250 0 C 230 90, 270 170, 240 300" stroke="#C9D3B4" strokeWidth="70" fill="none" opacity=".7" />
-            <g stroke="currentColor" strokeLinecap="round" fill="none">
-              <path d="M-10 175 L 410 120" strokeWidth="14" />
-              <path d="M70 -10 L 150 310" strokeWidth="9" />
-              <path d="M330 -10 L 300 310" strokeWidth="9" />
-              <path d="M-10 60 L 410 40" strokeWidth="6" />
-              <path d="M-10 260 L 410 240" strokeWidth="6" />
-              <path d="M200 -10 L 190 310" strokeWidth="5" />
-            </g>
-          </svg>
-          <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-full" aria-hidden="true">
-            <div className="grid h-11 w-11 place-items-center rounded-full rounded-br-none bg-red shadow-lg [transform:rotate(45deg)]">
-              <span className="h-3.5 w-3.5 rounded-full bg-white" />
-            </div>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-3 bg-gradient-to-t from-white via-white/90 to-transparent p-5 pt-12">
-            <p className="w-full text-[15px] font-semibold">Victoria Park Road, Leicester</p>
-            <button onClick={() => setShow(true)} className="btn btn-line h-10 bg-white px-4 text-[15px]">
-              Show map
-            </button>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-dark h-10 px-4 text-[15px]">
-              Open in Google Maps
-            </a>
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
 function FindUs() {
   const s = useSettings()
-  const events = useEvents()
-  const { day } = ukNow()
-  const days: [string, string, string][] = [
-    ['Sat', 'Saturday', s.sat_hours],
-    ['Sun', 'Sunday', s.sun_hours],
-    ['', 'Monday to Friday', 'Events and private hire'],
-  ]
-  const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-
   return (
     <section id="find" className="py-20 sm:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <RevealHeading className="h2">Find the van</RevealHeading>
-          <Reveal delay={0.1}>
-          <p className="lead mt-4">
-            Every weekend on {s.permanent_location}, near the London Road roundabout and the University of Leicester.
-          </p>
+          <Reveal>
+            <p className="lead mt-4">
+              Every weekend on {s.permanent_location}, near the London Road roundabout and the University of Leicester.
+            </p>
           </Reveal>
-          <Reveal delay={0.2}>
-          <Status className="mt-6 text-[16px]" />
-          <table className="mt-6 w-full text-[17px]">
-            <tbody>
-              {days.map(([k, label, h]) => (
-                <tr key={label} className={cn('border-b border-steel-line', day === k && 'font-semibold')}>
-                  <th scope="row" className="py-3.5 text-left font-normal">
-                    {label}
-                    {day === k && <span className="ml-2 text-red">today</span>}
-                  </th>
-                  <td className="py-3.5 text-right tabular-nums">{hrs(h)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-dark mt-8">
-            Get directions
-          </a>
+          <Reveal>
+            <Status className="mt-6 text-[16px]" />
+          </Reveal>
+          <Reveal className="mt-8 flex flex-wrap gap-3">
+            <Link to="/find" className="btn btn-dark">
+              Hours, map and pop-ups
+            </Link>
+            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-line">
+              Get directions
+            </a>
           </Reveal>
         </div>
-        <MapPanel />
-      </div>
-
-      {events && events.length > 0 && (
-      <div className="wrap mt-20">
         <Reveal>
-        <h3 className="text-[26.5px] font-semibold">Pop-ups and shows</h3>
-        <p className="mt-1 text-espresso-soft">Car meets, festivals and rallies we’re booked for, on top of our weekend pitch.</p>
-        </Reveal>
-        <Reveal delay={0.12}>
-        {(
-          <ol className="mt-6 border-t border-steel-line">
-            {events.map((e) => (
-              <li key={e.id} className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 border-b border-steel-line py-4">
-                <span className="font-semibold tabular-nums">{date(e.event_date)}</span>
-                <span>
-                  <span className="font-semibold">{e.title}</span>
-                  <span className="block text-[15px] text-espresso-soft">
-                    {e.location}
-                    {e.start_time ? `, ${e.start_time}${e.end_time ? `–${e.end_time}` : ''}` : ''}
-                  </span>
-                </span>
-                {e.maps_url && (
-                  <a href={e.maps_url} target="_blank" rel="noreferrer" className="link text-[15px]">
-                    Directions
-                  </a>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
+          <MapPanel />
         </Reveal>
       </div>
-      )}
     </section>
   )
 }
@@ -229,13 +134,13 @@ function Story() {
         </Polaroid>
         <div>
           <RevealHeading className="h2">From fire truck to coffee van</RevealHeading>
-          <Reveal delay={0.1}>
+          <Reveal>
             <p className="mt-6 max-w-prose text-[19px] leading-[1.6] text-espresso-soft">
               Our van spent its working life as a fire truck in France. In 1957 it was answering emergency calls. Now, after two
               months of rebuilding it by hand, it answers coffee orders.
             </p>
           </Reveal>
-          <Reveal delay={0.3}>
+          <Reveal>
             <Link to="/story" className="link mt-8 inline-block text-[17px]">
               Read the story of our van
             </Link>
@@ -263,16 +168,16 @@ function Catering() {
         </div>
         <div className="px-5 py-16 sm:px-12 lg:px-16 lg:py-24">
           <RevealHeading className="h2">Bring the van to your event</RevealHeading>
-          <Reveal delay={0.1}><p className="mt-4 max-w-prose text-[19px] text-white">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
+          <Reveal><p className="mt-4 max-w-prose text-[19px] text-white">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
           <dl className="mt-10 space-y-6">
-            {facts.map(([t, d], i) => (
-              <Reveal key={t} delay={0.15 + i * 0.1}>
+            {facts.map(([t, d]) => (
+              <Reveal key={t}>
                 <dt className="text-[19px] font-semibold">{t}</dt>
                 <dd className="mt-1 max-w-[46ch] text-white">{d}</dd>
               </Reveal>
             ))}
           </dl>
-          <Reveal delay={0.2}>
+          <Reveal>
             <Link to="/catering" className="btn btn-white mt-10">
               Book the van
             </Link>
@@ -349,9 +254,9 @@ function Instagram() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <RevealHeading className="h2">{INSTAGRAM_HANDLE}</RevealHeading>
-            <Reveal delay={0.1}><p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p></Reveal>
+            <Reveal><p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p></Reveal>
           </div>
-          <Reveal delay={0.2}>
+          <Reveal>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
               Follow on Instagram
             </a>

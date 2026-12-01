@@ -32,7 +32,7 @@ export function Status({ className }: { className?: string }) {
 
 const NAV = [
   { to: '/menu', label: 'Menu' },
-  { to: '/#find', label: 'Find us' },
+  { to: '/find', label: 'Find us' },
   { to: '/catering', label: 'Catering' },
   { to: '/story', label: 'Our story' },
   ...(SHOP_LIVE ? [{ to: '/shop', label: 'Shop' }] : []),

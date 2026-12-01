@@ -55,16 +55,16 @@ export default function Story() {
           <div>
             <RevealHeading className="h2">Our 1957 fire truck</RevealHeading>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white">
-              <p>
+              <Reveal><p>
                 Our HY was built in 1957 and spent its working life as a fire truck in France. We brought it to Leicester, stripped it back
                 and spent two months rebuilding it by hand.
-              </p>
-              <p>
+              </p></Reveal>
+              <Reveal><p>
                 Espresso St is the two of us, Ahmed and Hussain: two apprentices who love coffee and know their way around an engine. We
                 fitted the van out properly: a La Marzocco Linea Mini for the espresso, a Mahlkönig grinder, and an off-grid battery system
                 so it runs silent, with no generator, wherever we park it.
-              </p>
-              <p>It used to answer emergency calls. Now it answers coffee orders.</p>
+              </p></Reveal>
+              <Reveal><p>It used to answer emergency calls. Now it answers coffee orders.</p></Reveal>
             </div>
           </div>
         </div>
@@ -101,15 +101,15 @@ export default function Story() {
           <div className="lg:order-1">
             <RevealHeading className="h2">Why it looks like that</RevealHeading>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
-              <p>
+              <Reveal><p>
                 Those ribbed sides weren’t a style choice. Corrugating thin steel makes it much stiffer, so Citroën could build a strong van
                 with less metal, less weight and less cost. The idea came from aircraft: German Junkers planes used ribbed metal skins
                 decades earlier.
-              </p>
-              <p>
+              </p></Reveal>
+              <Reveal><p>
                 Front-wheel drive meant no driveshaft under the floor, so the floor sits low and flat. You can stand up inside, and the
                 counter ends up at just the right height to serve from. That’s exactly why it makes such a good coffee van.
-              </p>
+              </p></Reveal>
             </div>
           </div>
         </div>

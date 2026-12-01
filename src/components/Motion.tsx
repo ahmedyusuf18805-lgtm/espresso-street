@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
 /*
@@ -6,6 +6,37 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
   short, eased, never bouncy, and switched off for people who prefer reduced motion.
 */
 const EASE = [0.22, 1, 0.36, 1] as const
+
+/**
+ * Scroll reveal state for one element.
+ * Shows when the element rises past 85% of the screen height, and resets once it has dropped
+ * fully back below the screen, so scrolling down again replays it. Leaving off the top keeps it
+ * shown, so scrolling back up never reveals blank space.
+ */
+export function useScrollReveal(trigger = '0px 0px -15% 0px') {
+  const ref = useRef<HTMLElement | null>(null)
+  const reduce = useReducedMotion()
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (reduce) {
+      setShown(true)
+      return
+    }
+    const show = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { rootMargin: trigger })
+    const hide = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) setShown(false)
+    })
+    show.observe(el)
+    hide.observe(el)
+    return () => {
+      show.disconnect()
+      hide.disconnect()
+    }
+  }, [trigger, reduce])
+  return [ref, shown, !!reduce] as const
+}
 
 /** Page intro: the headline comes into focus from a soft blur, the rest rises after it. */
 export function Intro({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
@@ -22,17 +53,20 @@ export function Intro({ children, delay = 0, className }: { children: ReactNode;
   )
 }
 
-/** Fades content up gently the first time it scrolls into view. */
-export function Reveal({ children, delay = 0, className, as = 'div' }: { children: ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'section' }) {
-  const reduce = useReducedMotion()
+/** Fades one element up as it scrolls into view; replays when you scroll back down to it. */
+export function Reveal({ children, delay = 0, className, as = 'div' }: { children: ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'section' | 'tr' }) {
+  const [ref, shown, reduce] = useScrollReveal()
   const M = motion[as]
   return (
     <M
+      ref={ref as never}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 72, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '0px 0px -22% 0px' }}
-      transition={{ duration: 1.25, delay, ease: EASE }}
+      initial={reduce ? false : 'hidden'}
+      animate={shown ? 'shown' : 'hidden'}
+      variants={{
+        hidden: { opacity: 0, y: 56, filter: 'blur(10px)', transition: { duration: 0 } },
+        shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1.1, delay, ease: EASE } },
+      }}
     >
       {children}
     </M>
@@ -87,23 +121,22 @@ export function Crossfade({ images, interval = 4500, className }: { images: { sr
 
 /** Section headings: each word slides up out of a mask, one after another. */
 export function RevealHeading({ children, className, delay = 0 }: { children: string; className?: string; delay?: number }) {
-  const reduce = useReducedMotion()
+  const [ref, shown, reduce] = useScrollReveal()
   const words = children.split(' ')
   return (
     <motion.h2
+      ref={ref as never}
       className={className}
       aria-label={children}
       initial={reduce ? false : 'hidden'}
-      whileInView="shown"
-      viewport={{ once: true, margin: '0px 0px -18% 0px' }}
-      transition={{ staggerChildren: 0.09, delayChildren: delay }}
+      animate={shown ? 'shown' : 'hidden'}
+      variants={{ hidden: { transition: { duration: 0 } }, shown: { transition: { staggerChildren: 0.09, delayChildren: delay } } }}
     >
       {words.map((w, n) => (
         <span key={n} aria-hidden="true" className="inline-block overflow-hidden pb-[0.06em] align-bottom">
           <motion.span
             className="inline-block"
-            variants={{ hidden: { y: '110%', rotate: 4 }, shown: { y: '0%', rotate: 0 } }}
-            transition={{ duration: 0.95, ease: EASE }}
+            variants={{ hidden: { y: '110%', rotate: 4, transition: { duration: 0 } }, shown: { y: '0%', rotate: 0, transition: { duration: 0.95, ease: EASE } } }}
           >
             {w}
           </motion.span>

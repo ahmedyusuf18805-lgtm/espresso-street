@@ -26,7 +26,7 @@ function Star({ className }: { className?: string }) {
 function Item({ m }: { m: MenuItem }) {
   const both = m.category === 'classics' && m.temps.includes('hot') && m.temps.includes('iced')
   return (
-    <li className={cn('py-4', !m.is_available && 'opacity-45')}>
+    <Reveal as="li" className={cn('py-4', !m.is_available && 'opacity-45')}>
       <div className="flex items-baseline gap-3">
         <h3 className="text-[19px] font-semibold leading-snug">
           {m.name}
@@ -47,7 +47,7 @@ function Item({ m }: { m: MenuItem }) {
         {!m.is_available && <span className="font-semibold text-espresso">Not available today</span>}
       </div>
       {m.note && <p className="mt-1.5 -rotate-1 font-hand text-[17px] text-espresso">{m.note}</p>}
-    </li>
+    </Reveal>
   )
 }
 
@@ -113,12 +113,11 @@ export default function Menu() {
       <section className="wrap py-14 sm:py-20">
         <div className="grid gap-x-20 gap-y-16 lg:grid-cols-2">
           {groups.map((g) => (
-            <Reveal key={g.id} className="scroll-mt-36">
-            <div id={g.id}>
-              <div className="flex items-baseline justify-between gap-4 border-b-2 border-espresso pb-2">
+            <div key={g.id} id={g.id} className="scroll-mt-36">
+              <Reveal className="flex items-baseline justify-between gap-4 border-b-2 border-espresso pb-2">
                 <h2 className="display text-[52px] sm:text-[65px]">{g.label}</h2>
                 {g.note && <span className="-rotate-2 font-hand text-[18px] text-red">{g.note}</span>}
-              </div>
+              </Reveal>
               <ul className="divide-y divide-steel-line">
                 {g.items.map((m) => (
                   <Item key={m.id} m={m} />
@@ -126,6 +125,7 @@ export default function Menu() {
               </ul>
               {g.id === groups[groups.length - 1].id && (
                 // the van sketch from the printed menu board, parked beside the last section
+                <Reveal>
                 <img
                   src="/media/van-sketch.png"
                   alt="Line drawing of the Espresso St Citroën HY van with its hatch open"
@@ -134,14 +134,14 @@ export default function Menu() {
                   width={820}
                   height={765}
                 />
+                </Reveal>
               )}
             </div>
-            </Reveal>
           ))}
         </div>
 
         {extras.length > 0 && (
-          <div className="mt-16 rounded-md bg-steel px-6 py-5 sm:px-8">
+          <Reveal className="mt-16 rounded-md bg-steel px-6 py-5 sm:px-8">
             <h2 className="text-[19px] font-semibold">Extras</h2>
             <ul className="mt-2 flex flex-wrap gap-x-10 gap-y-2 text-[17px]">
               {extras.map((m) => (
@@ -152,7 +152,7 @@ export default function Menu() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         )}
 
         <p className="mt-8 max-w-prose text-[15px] text-espresso-soft">

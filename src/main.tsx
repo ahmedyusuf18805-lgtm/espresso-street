@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import Catering from './pages/Catering'
 import Menu from './pages/Menu'
 import Story from './pages/Story'
+import Find from './pages/Find'
 import { lazy, Suspense } from 'react'
 const Admin = lazy(() => import('./admin/Admin'))
 const Shop = lazy(() => import('./pages/Shop'))
@@ -47,6 +48,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="checkout" element={<Suspense fallback={null}><Checkout /></Suspense>} />
             <Route path="privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
             <Route path="story" element={<Story />} />
+            <Route path="find" element={<Find />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
