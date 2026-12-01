@@ -1,6 +1,10 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { usePageMeta } from '../lib/meta'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { Plus } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { supabase } from '../lib/supabase'
-import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/data'
+import { CONTACT_EMAIL, FAQ, INSTAGRAM_HANDLE, INSTAGRAM_URL, PRICE_FROM, TESTIMONIALS } from '../lib/data'
 import { cn } from '../lib/utils'
 import { Crossfade, Intro, Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
@@ -121,7 +125,7 @@ function BookingForm() {
     const date = new Date(`${sent.event_date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
     return (
       <div role="status" className="rounded-md border border-steel-line bg-white p-6 sm:p-8">
-        <h3 className="text-[26.5px] font-semibold leading-tight">Enquiry sent</h3>
+        <h3 className="text-[26.5px] font-semibold leading-tight">Booking request sent</h3>
         <p className="mt-2 text-espresso-soft">
           Thanks, {sent.full_name.split(' ')[0]}. We’ll email you at <span className="font-semibold text-espresso">{sent.email}</span> with your quote.
         </p>
@@ -146,7 +150,7 @@ function BookingForm() {
           }}
           className="btn btn-line mt-8"
         >
-          Send another enquiry
+          Send another booking request
         </button>
       </div>
     )
@@ -156,7 +160,7 @@ function BookingForm() {
     <form onSubmit={submit} noValidate className="rounded-md border border-steel-line bg-white p-6 sm:p-8">
       {state === 'failed' && (
         <div role="alert" className="mb-6 rounded-md bg-red/10 px-4 py-3 text-[15px] text-red-deep">
-          Your enquiry didn’t send. Check your connection and try again, or email us at{' '}
+          Your booking request didn’t send. Check your connection and try again, or email us at{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
             {CONTACT_EMAIL}
           </a>
@@ -203,14 +207,60 @@ function BookingForm() {
         </Field>
       </div>
       <button type="submit" disabled={state === 'sending'} className="btn btn-red mt-8 h-14 w-full text-[17px] disabled:opacity-70 sm:w-auto sm:px-10">
-        {state === 'sending' ? 'Sending…' : 'Send enquiry'}
+        {state === 'sending' ? 'Sending…' : 'Send booking request'}
       </button>
-      <p className="mt-4 text-[14px] text-espresso-soft">We only use your details to reply about this event.</p>
+      <p className="mt-4 text-[14px] text-espresso-soft">
+        We only use your details to reply about this event.{' '}
+        <Link to="/privacy" className="link">
+          Privacy
+        </Link>
+      </p>
     </form>
   )
 }
 
+/** Phones only: a booking button that stays on screen once the top one has scrolled away, until the form is in view. */
+function StickyBook() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const top = document.getElementById('hero-book')
+    const form = document.getElementById('book')
+    if (!top || !form) return
+    let topVisible = true
+    let formVisible = false
+    const update = () => setShow(!topVisible && !formVisible)
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === top) topVisible = e.isIntersecting
+        if (e.target === form) formVisible = e.isIntersecting
+      }
+      update()
+    })
+    io.observe(top)
+    io.observe(form)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          initial={{ y: 100 }}
+          animate={{ y: 0 }}
+          exit={{ y: 100 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-steel-line bg-white/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
+        >
+          <a href="#book" className="btn btn-red h-12 w-full text-[17px]">
+            Book the van
+          </a>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
 export default function Catering() {
+  usePageMeta('Coffee van hire for events in Leicester and the Midlands · Espresso St', 'Hire our silent, battery-powered 1957 Citroën HY coffee van for weddings, car shows, corporate days, festivals and parties. Midlands as standard, anywhere in the UK.', '/catering')
   return (
     <>
       {/* hero */}
@@ -220,11 +270,11 @@ export default function Catering() {
           <p className="lead mt-6">
             A fully self-sufficient coffee van with silent battery power. No generator noise or fumes, anywhere in the UK.
           </p>
-          <a href="#book" className="btn btn-red mt-8 h-14 w-full px-8 text-[17px] shadow-[0_10px_24px_-10px_rgba(217,26,42,.7)] sm:w-auto">
-            Get a quote
+          <a id="hero-book" href="#book" className="btn btn-red mt-8 h-14 w-full px-8 text-[17px] sm:w-auto">
+            Book the van
           </a>
         </Intro>
-        <Polaroid immediate tilt={1.8} caption="Serving the crowd" className="mx-auto w-full max-w-[560px]">
+        <Polaroid immediate tilt={1.8} caption="At the hatch" className="mx-auto w-full max-w-[560px]">
           <Crossfade className="aspect-[4/3] w-full" images={[{ src: '/media/van-event.webp', alt: 'The van serving at an event' }, { src: '/media/cans-bench.webp', alt: 'Three Espresso St cans on a bench by the van' }, { src: '/media/van-side.webp', alt: 'The red Espresso St Citroën HY with its serving hatch open' }]} />
         </Polaroid>
       </section>
@@ -260,6 +310,23 @@ export default function Catering() {
         </div>
       </section>
 
+      {TESTIMONIALS.length > 0 && (
+        <section className="pb-20 sm:pb-28">
+          <div className="wrap">
+            <RevealHeading className="h2">What people say</RevealHeading>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {TESTIMONIALS.map((t, i) => (
+                <Reveal as="li" key={t.name} delay={i * 0.1} className="rounded-md bg-steel p-6">
+                  <blockquote className="text-[19px] leading-relaxed">“{t.quote}”</blockquote>
+                  <p className="mt-4 text-[15px] font-semibold">{t.name}</p>
+                  <p className="text-[15px] text-espresso-soft">{t.event}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* how it works: a real sequence, so numbered */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
@@ -276,12 +343,31 @@ export default function Catering() {
         </div>
       </section>
 
+      {/* questions organisers ask */}
+      <section className="py-20 sm:py-28">
+        <div className="wrap grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <RevealHeading className="h2">Good to know</RevealHeading>
+          <div className="border-t border-steel-line">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group border-b border-steel-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[19px] font-semibold [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <Plus size={20} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-45" />
+                </summary>
+                <p className="-mt-1 max-w-prose pb-5 text-espresso-soft">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* form */}
       <section id="book" className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <RevealHeading className="h2">Request a quote</RevealHeading>
+            <RevealHeading className="h2">Book the van</RevealHeading>
             <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
+            {PRICE_FROM && <p className="mt-4 text-[19px] font-semibold">{PRICE_FROM}</p>}
             <div className="mt-10 border-t border-steel-line pt-6">
               <h3 className="text-[19px] font-semibold">Prefer to talk?</h3>
               <p className="mt-2 text-espresso-soft">
@@ -300,6 +386,7 @@ export default function Catering() {
           <BookingForm />
         </div>
       </section>
+      <StickyBook />
     </>
   )
 }

@@ -23,7 +23,7 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
   .display { @apply font-display font-normal leading-[.92] tracking-[.01em]; }
-  .h2 { @apply font-display font-normal leading-[.92] tracking-[.01em] text-[52px] sm:text-[65px] lg:text-[81px]; }
+  .h2 { @apply font-display font-normal leading-[.92] tracking-[.01em] text-[44px] sm:text-[52px] lg:text-[65px]; }
   .lead { @apply max-w-prose text-[19px] leading-[1.55] text-espresso-soft; }
 
   .btn { @apply inline-flex h-12 items-center justify-center rounded-md px-6 text-[16px] font-semibold transition-colors duration-150; }

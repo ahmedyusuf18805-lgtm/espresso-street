@@ -1,3 +1,4 @@
+import { usePageMeta } from '../lib/meta'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Lock } from 'lucide-react'
@@ -20,6 +21,7 @@ const input =
 type Method = 'collect' | 'delivery'
 
 export default function Checkout() {
+  usePageMeta('Checkout · Espresso St', 'Checkout for your Espresso St order.', '/checkout')
   const { lines, subtotal, setQty } = useCart()
   const [method, setMethod] = useState<Method>('collect')
   const [f, setF] = useState({ name: '', email: '', phone: '', line1: '', line2: '', town: '', postcode: '' })

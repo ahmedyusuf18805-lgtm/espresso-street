@@ -1,5 +1,6 @@
+import { usePageMeta } from '../lib/meta'
 import { Link } from 'react-router-dom'
-import { Crossfade, Intro, Reveal, RevealHeading } from '../components/Motion'
+import { Intro, Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 // Sources: Citroën H Van history (Wikipedia; Goodwood Road & Racing; CarAdvice design review; Citroënvie).
@@ -24,14 +25,10 @@ const TIMELINE: { year: string; title: string; body: string }[] = [
     title: 'The last one rolls out',
     body: 'On 14 December 1981 the final HY leaves the Aulnay-sous-Bois factory near Paris, after 34 years and around 473,000 vans, with the design barely changed.',
   },
-  {
-    year: 'Today',
-    title: 'Our 1957 fire truck, now a coffee van',
-    body: 'Ours started life in 1957 as a fire truck in France. We brought it to Leicester, and over two months Ahmed and Hussain stripped it back and rebuilt it by hand into a coffee van. Now, instead of racing to fires, it parks up on Victoria Park Road every weekend and pours espresso through the hatch.',
-  },
 ]
 
 export default function Story() {
+  usePageMeta('Our story: a 1957 fire truck turned coffee van · Espresso St', 'How a 1957 Citroën HY fire truck from France became Espresso St, rebuilt by hand in Leicester by Ahmed and Hussain.', '/story')
   return (
     <>
       {/* hero */}
@@ -45,14 +42,38 @@ export default function Story() {
           </p>
         </Intro>
         <Polaroid immediate tilt={2} caption="Our 1957 HY, hatch up" className="mx-auto w-full max-w-[540px]">
-          <Crossfade className="aspect-[4/3] w-full" images={[{ src: '/media/van-side.webp', alt: 'The red Espresso St Citroën HY with its serving hatch open' }, { src: '/media/van-sky.webp', alt: 'The van parked outside on a sunny day' }, { src: '/media/van-event.webp', alt: 'The van serving at an event' }]} />
+          <img src="/media/van-event.webp" alt="The red Espresso St Citroën HY serving at an event, hatch up" className="aspect-[4/3] w-full object-cover" />
         </Polaroid>
+      </section>
+
+      {/* our HY */}
+      <section className="bg-red text-white">
+        <div className="wrap grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16">
+          <Polaroid tilt={2.5} caption="Rebuilt by hand in Leicester" className="mx-auto w-full max-w-[440px]">
+            <img src="/media/van-sky.webp" alt="The rebuilt HY parked outside on a sunny day, hatch open" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          </Polaroid>
+          <div>
+            <RevealHeading className="h2">Our 1957 fire truck</RevealHeading>
+            <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white">
+              <p>
+                Our HY was built in 1957 and spent its working life as a fire truck in France. We brought it to Leicester, stripped it back
+                and spent two months rebuilding it by hand.
+              </p>
+              <p>
+                Espresso St is the two of us, Ahmed and Hussain: two apprentices who love coffee and know their way around an engine. We
+                fitted the van out properly: a La Marzocco Linea Mini for the espresso, a Mahlkönig grinder, and an off-grid battery system
+                so it runs silent, with no generator, wherever we park it.
+              </p>
+              <p>It used to answer emergency calls. Now it answers coffee orders.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* timeline: a real sequence, so the years carry the structure */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
-          <RevealHeading className="h2">The HY, from 1947</RevealHeading>
+          <RevealHeading className="h2">Where the HY came from</RevealHeading>
           <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <ol className="relative max-w-[760px] border-l-2 border-espresso/15 pl-8 sm:pl-12">
             {TIMELINE.map((t) => (
@@ -75,7 +96,7 @@ export default function Story() {
       <section className="py-20 sm:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Polaroid tilt={-2} caption="Those famous ribs" className="mx-auto w-full max-w-[480px] lg:order-2">
-            <img src="/media/van-sky.webp" alt="Side view of the HY showing its ribbed, corrugated steel panels" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src="/media/van-side.webp" alt="Side view of the HY showing its ribbed, corrugated steel panels" loading="lazy" className="aspect-[4/3] w-full object-cover" />
           </Polaroid>
           <div className="lg:order-1">
             <RevealHeading className="h2">Why it looks like that</RevealHeading>
@@ -94,32 +115,12 @@ export default function Story() {
         </div>
       </section>
 
-      {/* our HY */}
       <section className="bg-red text-white">
-        <div className="wrap grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16">
-          <Polaroid tilt={2.5} caption="Fresh off the counter" className="mx-auto w-full max-w-[440px]">
-            <img src="/media/cans-counter.webp" alt="Iced lattes in clear cans on the van’s counter" loading="lazy" className="aspect-square w-full object-cover" />
-          </Polaroid>
-          <div>
-            <RevealHeading className="h2">Two apprentices and one HY</RevealHeading>
-            <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white/85">
-              <p>Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.</p>
-              <p>
-                Our HY was built in 1957 and spent its working life as a fire truck in France. We brought it over and spent two months
-                rebuilding it by hand, then fitted it out properly: a La Marzocco Linea Mini for the espresso, a Mahlkönig grinder, and an
-                off-grid battery system so it runs silent, with no generator, wherever we park it.
-              </p>
-              <p>It used to answer emergency calls. Now it answers coffee orders.</p>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/catering#book" className="btn btn-white h-14 px-8 text-[17px]">
-                Book us for your event
-              </Link>
-              <Link to="/#find" className="btn h-14 border border-white/60 px-7 text-[17px] text-white hover:bg-white/10">
-                Find the van
-              </Link>
-            </div>
-          </div>
+        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-12">
+          <RevealHeading className="h2 !text-[40px] sm:!text-[52px]">Want the HY at your event?</RevealHeading>
+          <Link to="/catering#book" className="btn btn-white h-14 px-8 text-[17px]">
+            Book the van
+          </Link>
         </div>
       </section>
     </>

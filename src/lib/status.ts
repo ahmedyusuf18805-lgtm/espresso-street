@@ -29,8 +29,15 @@ export function getStatus(s: Settings, date = new Date()): Status {
   if (s.is_open_override === false) return { open: false, emoji: '🔴', label: s.status_banner || 'Closed today' }
   if (s.is_open_override === true) return { open: true, emoji: '🟢', label: s.status_banner || 'Open at Victoria Park' }
   const { day, mins } = ukNow(date)
-  const today = day === 'Sat' ? range(s.sat_hours) : day === 'Sun' ? range(s.sun_hours) : null
-  if (today && mins >= today[0] && mins < today[1]) return { open: true, emoji: '🟢', label: 'Open at Victoria Park' }
+  const sat = range(s.sat_hours)
+  const sun = range(s.sun_hours)
+  const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
+  const today = day === 'Sat' ? sat : day === 'Sun' ? sun : null
+  if (today && mins >= today[0] && mins < today[1]) return { open: true, emoji: '🟢', label: `Open now · until ${hhmm(today[1])}` }
+  if (today && mins < today[0]) return { open: false, emoji: '⚪', label: `Opens today at ${hhmm(today[0])}` }
+  if (day === 'Sat' && sun) return { open: false, emoji: '⚪', label: `Next open tomorrow at ${hhmm(sun[0])}` }
+  if (day === 'Fri' && sat) return { open: false, emoji: '⚪', label: `Next open tomorrow at ${hhmm(sat[0])}` }
+  if (sat) return { open: false, emoji: '⚪', label: `Next open Saturday at ${hhmm(sat[0])}` }
   return { open: false, emoji: '⚪', label: 'See you this weekend' }
 }
 

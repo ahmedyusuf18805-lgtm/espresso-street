@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PageFade } from './Motion'
 import { Menu as MenuIcon, X } from 'lucide-react'
-import { useSettings, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, COMPANY } from '../lib/data'
+import { useSettings, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, COMPANY, SHOP_LIVE } from '../lib/data'
 import { useStatus } from '../lib/status'
 import { cn } from '../lib/utils'
 import { BasketButton, BasketDrawer } from './Basket'
@@ -23,7 +23,7 @@ export function Wordmark({ className }: { className?: string }) {
 export function Status({ className }: { className?: string }) {
   const st = useStatus(useSettings())
   return (
-    <span role="status" className={cn('inline-flex items-center gap-2 text-[14px] text-espresso-soft', className)}>
+    <span role="status" className={cn('inline-flex items-center gap-2 text-[14px]', st.open ? 'font-semibold text-espresso' : 'text-espresso-soft', className)}>
       <span className={cn('h-2 w-2 rounded-full', st.open ? 'bg-matcha' : st.label.startsWith('Closed') ? 'bg-red' : 'bg-espresso/25')} />
       {st.label}
     </span>
@@ -35,7 +35,7 @@ const NAV = [
   { to: '/#find', label: 'Find us' },
   { to: '/catering', label: 'Catering' },
   { to: '/story', label: 'Our story' },
-  { to: '/shop', label: 'Shop' },
+  ...(SHOP_LIVE ? [{ to: '/shop', label: 'Shop' }] : []),
 ]
 
 function Header() {
@@ -77,7 +77,7 @@ function Header() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
-          <BasketButton />
+          {SHOP_LIVE && <BasketButton />}
         </div>
         <Link to="/catering#book" className="btn btn-red hidden h-10 px-5 text-[15px] lg:inline-flex">
           Book the van
@@ -107,7 +107,7 @@ function Header() {
             <motion.div className="wrap pb-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
               <Status className="mb-4" />
               <Link to="/catering#book" className="btn btn-red h-14 w-full text-[17px]">
-                Book us for your event
+                Book the van
               </Link>
             </motion.div>
           </motion.div>
@@ -140,8 +140,9 @@ function Footer() {
           <h2 className="mb-2 font-semibold text-white">Visit</h2>
           <Link to="/menu" className="hover:text-white">Menu</Link>
           <Link to="/catering" className="hover:text-white">Event catering</Link>
-          <Link to="/shop" className="hover:text-white">Shop</Link>
+          {SHOP_LIVE && <Link to="/shop" className="hover:text-white">Shop</Link>}
           <Link to="/story" className="hover:text-white">Our story</Link>
+          <Link to="/privacy" className="hover:text-white">Privacy</Link>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <h2 className="mb-2 font-semibold text-white">Contact</h2>

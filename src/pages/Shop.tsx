@@ -1,10 +1,10 @@
+import { usePageMeta } from '../lib/meta'
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { INSTAGRAM_URL, fromPrice, priceFor, useShop, type Product } from '../lib/data'
 import { useCart } from '../lib/cart'
 import { cn, gbp } from '../lib/utils'
-import { Intro } from '../components/Motion'
-import Polaroid from '../components/Polaroid'
+import { Intro, Reveal } from '../components/Motion'
 import { QtyStepper } from '../components/Basket'
 
 const STATUS: Record<Product['status'], { label: string; cls: string }> = {
@@ -103,6 +103,7 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
 }
 
 export default function Shop() {
+  usePageMeta('Shop · Espresso St', 'House beans, ceremonial matcha and merch from Espresso St, Leicester.', '/shop')
   const products = useShop()
   const [active, setActive] = useState<Product | null>(null)
 
@@ -121,14 +122,15 @@ export default function Shop() {
             return (
               <li key={p.id}>
                 <button onClick={() => setActive(p)} className="group block w-full text-left" aria-label={`${p.name}, ${fromPrice(p) != null ? gbp(fromPrice(p)) : 'price to be confirmed'}, ${s.label}`}>
-                  <Polaroid tilt={[-1.4, 1, -0.6][i % 3]} caption={p.name}>
-                    <div className="relative aspect-square">
+                  <Reveal delay={(i % 3) * 0.08}>
+                    <div className="relative aspect-square overflow-hidden rounded-md bg-steel">
                       {p.image_url ? <img src={p.image_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <Placeholder />}
                       <span className={cn('absolute left-3 top-3 rounded px-2.5 py-1 text-[13px] font-semibold', s.cls)}>{s.label}</span>
                     </div>
-                  </Polaroid>
-                  <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
-                    <span className="text-[15px] text-espresso-soft">{p.options.join(' · ')}</span>
+                  </Reveal>
+                  <h2 className="mt-4 text-[19px] font-semibold">{p.name}</h2>
+                  <div className="mt-1 flex items-baseline justify-between gap-4">
+                    <span className="text-[15px] text-espresso-soft">{p.options.join(', ')}</span>
                     <span className="font-hand text-[21px] text-red">{fromPrice(p) != null ? `${Object.keys(p.option_prices ?? {}).length > 1 ? 'from ' : ''}${gbp(fromPrice(p))}` : 'Price TBC'}</span>
                   </div>
                 </button>

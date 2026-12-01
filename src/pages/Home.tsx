@@ -1,3 +1,4 @@
+import { usePageMeta } from '../lib/meta'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useEvents, useSettings } from '../lib/data'
@@ -11,7 +12,6 @@ const hrs = (h: string) => h.replace(' - ', '–')
 
 /* ---------------- Hero ---------------- */
 function Hero() {
-  const s = useSettings()
   return (
     <section className="relative overflow-hidden">
       <div className="wrap grid min-h-[calc(100svh-68px)] items-center gap-6 py-8 lg:grid-cols-2 lg:py-0">
@@ -27,27 +27,17 @@ function Hero() {
             Specialty coffee and sealed iced cans, served from the Citroën HY we rebuilt ourselves.
           </p>
           <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '.8s' }}>
-            <Link to="/catering#book" className="btn btn-red h-14 w-full px-8 text-[17px] shadow-[0_10px_24px_-10px_rgba(217,26,42,.7)] sm:w-auto">
-              Book us for your event
+            <Link to="/catering#book" className="btn btn-red h-14 w-full px-8 text-[17px] sm:w-auto">
+              Book the van
             </Link>
             <a href="#find" className="btn btn-line h-14 w-full px-7 text-[17px] sm:w-auto">
               Find the van
             </a>
           </div>
-          <dl className="anim-rise mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-steel-line pt-5 text-[15px]" style={{ animationDelay: '.9s' }}>
-            <div>
-              <dt className="text-espresso-soft">Saturday</dt>
-              <dd className="font-semibold">{hrs(s.sat_hours)}</dd>
-            </div>
-            <div>
-              <dt className="text-espresso-soft">Sunday</dt>
-              <dd className="font-semibold">{hrs(s.sun_hours)}</dd>
-            </div>
-            <div>
-              <dt className="text-espresso-soft">Where</dt>
-              <dd className="font-semibold">Victoria Park Rd</dd>
-            </div>
-          </dl>
+          <p className="anim-rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]" style={{ animationDelay: '.9s' }}>
+            <Status className="text-[15px] lg:hidden" />
+            <span className="text-espresso-soft">Every weekend on Victoria Park Road, Leicester</span>
+          </p>
         </div>
 
         {/* the van "pulls up": the sketch drives in from the right, once */}
@@ -55,7 +45,7 @@ function Hero() {
           <img
             src="/media/van-sketch.png"
             alt="Line drawing of the red Espresso St Citroën HY van with its serving hatch open"
-            className="anim-drive ml-auto block h-auto w-full max-w-[820px]"
+            className="anim-drive ml-auto block h-auto w-full max-w-[340px] sm:max-w-[560px] lg:max-w-[820px]"
             width={820}
             height={765}
           />
@@ -67,7 +57,7 @@ function Hero() {
 
 /* ---------------- Drinks ---------------- */
 function Drinks() {
-  const cans = CANS.filter((c) => c.name !== 'Mango Matcha')
+  const cans = CANS.filter((c) => c.photo)
   return (
     <section className="bg-steel py-20 sm:py-28">
       <div className="wrap">
@@ -86,14 +76,8 @@ function Drinks() {
           {cans.map((c, i) => (
             <Reveal as="li" delay={i * 0.1} key={c.name} className="w-[70vw] shrink-0 snap-start py-3 sm:w-auto">
               <Polaroid tilt={[-1.5, 1.2, -0.8, 1.6][i % 4]} caption={<h3>{c.name}</h3>}>
-                <div className="grid aspect-[4/5] place-items-center text-espresso-soft">
-                  <div className="flex flex-col items-center gap-3">
-                    <svg width="34" height="64" viewBox="0 0 34 64" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                      <rect x="3" y="4" width="28" height="56" rx="5" />
-                      <path d="M3 10h28M3 54h28" />
-                    </svg>
-                    <span className="text-[14px]">Photo coming soon</span>
-                  </div>
+                <div className="aspect-[4/5] bg-[#1c1512] py-4">
+                  <img src={c.photo} alt={`${c.name} in a clear Espresso St can`} loading="lazy" className="mx-auto h-full w-auto rounded-[3px] object-contain" />
                 </div>
               </Polaroid>
               <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
@@ -112,8 +96,7 @@ function Drinks() {
 function MapPanel() {
   const [show, setShow] = useState(false)
   return (
-    <Polaroid tilt={1.2} caption="Victoria Park Road, every weekend" className="self-start">
-    <div className="relative aspect-[4/3] overflow-hidden">
+    <div className="relative aspect-[4/3] self-start overflow-hidden rounded-md border border-steel-line bg-steel">
       {show ? (
         <iframe
           title="Map of Victoria Park Road, Leicester"
@@ -124,20 +107,36 @@ function MapPanel() {
         />
       ) : (
         <>
-          <img src="/media/van-event.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-espresso/45" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-3 p-5">
-            <button onClick={() => setShow(true)} className="btn btn-white">
+          {/* a stylised street grid, so it reads as "map" before anything loads from Google */}
+          <svg className="absolute inset-0 h-full w-full text-white" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#E4E7EA" />
+            <path d="M250 0 C 230 90, 270 170, 240 300" stroke="#C9D3B4" strokeWidth="70" fill="none" opacity=".7" />
+            <g stroke="currentColor" strokeLinecap="round" fill="none">
+              <path d="M-10 175 L 410 120" strokeWidth="14" />
+              <path d="M70 -10 L 150 310" strokeWidth="9" />
+              <path d="M330 -10 L 300 310" strokeWidth="9" />
+              <path d="M-10 60 L 410 40" strokeWidth="6" />
+              <path d="M-10 260 L 410 240" strokeWidth="6" />
+              <path d="M200 -10 L 190 310" strokeWidth="5" />
+            </g>
+          </svg>
+          <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-full" aria-hidden="true">
+            <div className="grid h-11 w-11 place-items-center rounded-full rounded-br-none bg-red shadow-lg [transform:rotate(45deg)]">
+              <span className="h-3.5 w-3.5 rounded-full bg-white" />
+            </div>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-3 bg-gradient-to-t from-white via-white/90 to-transparent p-5 pt-12">
+            <p className="w-full text-[15px] font-semibold">Victoria Park Road, Leicester</p>
+            <button onClick={() => setShow(true)} className="btn btn-line h-10 bg-white px-4 text-[15px]">
               Show map
             </button>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn border border-white/60 text-white hover:bg-white/10">
+            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-dark h-10 px-4 text-[15px]">
               Open in Google Maps
             </a>
           </div>
         </>
       )}
     </div>
-    </Polaroid>
   )
 }
 
@@ -177,7 +176,7 @@ function FindUs() {
               ))}
             </tbody>
           </table>
-          <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-red mt-8">
+          <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-dark mt-8">
             Get directions
           </a>
           </Reveal>
@@ -185,23 +184,14 @@ function FindUs() {
         <MapPanel />
       </div>
 
+      {events && events.length > 0 && (
       <div className="wrap mt-20">
         <Reveal>
         <h3 className="text-[26.5px] font-semibold">Pop-ups and shows</h3>
         <p className="mt-1 text-espresso-soft">Car meets, festivals and rallies we’re booked for, on top of our weekend pitch.</p>
         </Reveal>
         <Reveal delay={0.12}>
-        {events === null ? (
-          <div className="mt-6 h-16 animate-pulse rounded-md bg-steel" />
-        ) : events.length === 0 ? (
-          <p className="mt-6 rounded-md bg-steel px-5 py-5 text-espresso-soft">
-            No pop-ups announced yet. New dates go up on{' '}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="link text-espresso">
-              Instagram {INSTAGRAM_HANDLE}
-            </a>{' '}
-            first.
-          </p>
-        ) : (
+        {(
           <ol className="mt-6 border-t border-steel-line">
             {events.map((e) => (
               <li key={e.id} className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 border-b border-steel-line py-4">
@@ -224,6 +214,7 @@ function FindUs() {
         )}
         </Reveal>
       </div>
+      )}
     </section>
   )
 }
@@ -237,16 +228,13 @@ function Story() {
           <img src="/media/van-sky.webp" alt="The Espresso St van parked outside on a sunny day, hatch open" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         </Polaroid>
         <div>
-          <RevealHeading className="h2">Two apprentices and a French classic</RevealHeading>
-          <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
-            <Reveal delay={0.1}><p>
-              Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.
-            </p></Reveal>
-            <Reveal delay={0.2}><p>
-              We bought a classic Citroën HY and rebuilt it by hand, then fitted a La Marzocco Linea Mini, a Mahlkönig grinder and an
-              off-grid battery system. It runs silent, with no generator, wherever we park it.
-            </p></Reveal>
-          </div>
+          <RevealHeading className="h2">From fire truck to coffee van</RevealHeading>
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-prose text-[19px] leading-[1.6] text-espresso-soft">
+              Our van spent its working life as a fire truck in France. In 1957 it was answering emergency calls. Now, after two
+              months of rebuilding it by hand, it answers coffee orders.
+            </p>
+          </Reveal>
           <Reveal delay={0.3}>
             <Link to="/story" className="link mt-8 inline-block text-[17px]">
               Read the story of our van
@@ -275,18 +263,18 @@ function Catering() {
         </div>
         <div className="px-5 py-16 sm:px-12 lg:px-16 lg:py-24">
           <RevealHeading className="h2">Bring the van to your event</RevealHeading>
-          <Reveal delay={0.1}><p className="mt-4 max-w-prose text-[19px] text-white/85">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
+          <Reveal delay={0.1}><p className="mt-4 max-w-prose text-[19px] text-white">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
           <dl className="mt-10 space-y-6">
             {facts.map(([t, d], i) => (
               <Reveal key={t} delay={0.15 + i * 0.1}>
                 <dt className="text-[19px] font-semibold">{t}</dt>
-                <dd className="mt-1 max-w-[46ch] text-white/80">{d}</dd>
+                <dd className="mt-1 max-w-[46ch] text-white">{d}</dd>
               </Reveal>
             ))}
           </dl>
           <Reveal delay={0.2}>
             <Link to="/catering" className="btn btn-white mt-10">
-              Get a quote
+              Book the van
             </Link>
           </Reveal>
         </div>
@@ -333,7 +321,7 @@ function Tile({ p }: { p: Post }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`${p.type === 'video' ? 'Watch' : 'View'} on Instagram: ${p.caption || 'Espresso St post'}`}
-      className="group relative block aspect-[4/5] overflow-hidden bg-steel"
+      className="group relative block aspect-[4/5] overflow-hidden rounded-[4px] bg-steel"
       onMouseEnter={() => setPlaying(true)}
       onMouseLeave={() => setPlaying(false)}
     >
@@ -369,12 +357,12 @@ function Instagram() {
             </a>
           </Reveal>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+        <ul className="mt-10 grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2">
           {posts.map((p, i) => (
             <li key={p.id}>
-              <Polaroid small tilt={[-1.2, 0.8, -0.5, 1.1, -0.9, 0.6][i % 6]} className="pb-7 sm:pb-9">
+              <Reveal delay={(i % 3) * 0.08}>
                 <Tile p={p} />
-              </Polaroid>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -384,6 +372,7 @@ function Instagram() {
 }
 
 export default function Home() {
+  usePageMeta('Espresso St · Specialty coffee van in Leicester', 'Craft coffee and sealed iced cans from our rebuilt 1957 Citroën HY. Every weekend on Victoria Park Road, Leicester, plus event catering across the UK.', '/')
   return (
     <>
       <Hero />

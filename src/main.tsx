@@ -7,21 +7,24 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Catering from './pages/Catering'
 import Menu from './pages/Menu'
-import Shop from './pages/Shop'
-import Checkout from './pages/Checkout'
 import Story from './pages/Story'
 import { lazy, Suspense } from 'react'
 const Admin = lazy(() => import('./admin/Admin'))
+const Shop = lazy(() => import('./pages/Shop'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+import { usePageMeta } from './lib/meta'
 import { CartProvider } from './lib/cart'
 import { Wordmark } from './components/Layout'
 
 function NotFound() {
+  usePageMeta('Page not found · Espresso St', 'This page doesn’t exist.', '/')
   return (
     <section className="wrap grid min-h-[60vh] place-items-center py-24 text-center">
       <div>
         <Wordmark className="text-6xl" />
         <h1 className="display mt-6 text-[65px]">Page not found</h1>
-        <Link to="/" className="btn btn-red mt-8">
+        <Link to="/" className="btn btn-dark mt-8">
           Back to the homepage
         </Link>
       </div>
@@ -40,8 +43,9 @@ createRoot(document.getElementById('root')!).render(
             <Route index element={<Home />} />
             <Route path="menu" element={<Menu />} />
             <Route path="catering" element={<Catering />} />
-            <Route path="shop" element={<Shop />} />
-            <Route path="checkout" element={<Checkout />} />
+            <Route path="shop" element={<Suspense fallback={null}><Shop /></Suspense>} />
+            <Route path="checkout" element={<Suspense fallback={null}><Checkout /></Suspense>} />
+            <Route path="privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
             <Route path="story" element={<Story />} />
             <Route path="*" element={<NotFound />} />
           </Route>

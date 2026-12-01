@@ -1,3 +1,4 @@
+import { usePageMeta } from '../lib/meta'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, useMenu, type MenuItem } from '../lib/data'
@@ -51,6 +52,7 @@ function Item({ m }: { m: MenuItem }) {
 }
 
 export default function Menu() {
+  usePageMeta('Menu · Espresso St, Leicester', 'Espresso classics, signature lattes, ceremonial matcha and tea, hot or sealed over ice in a clear can. Prices from our coffee van on Victoria Park Road.', '/menu')
   const menu = useMenu()
   const [temp, setTemp] = useState<Temp>('all')
 
@@ -163,7 +165,7 @@ export default function Menu() {
         <div className="wrap flex flex-wrap items-center justify-between gap-6 py-12">
           <h2 className="display text-[41.5px] sm:text-[52px]">Want this menu at your event?</h2>
           <Link to="/catering#book" className="btn btn-white h-14 px-8 text-[17px]">
-            Book us for your event
+            Book the van
           </Link>
         </div>
       </section>
