@@ -24,7 +24,7 @@ export default function Polaroid({
   immediate?: boolean
 }) {
   const reduce = useReducedMotion()
-  const end = { opacity: 1, y: 0, rotate: tilt }
+  const end = { opacity: 1, y: 0, scale: 1, rotate: tilt }
   return (
     <motion.figure
       className={cn(
@@ -32,12 +32,20 @@ export default function Polaroid({
         small ? 'p-2 pb-2' : 'p-3 pb-3 sm:p-4 sm:pb-4',
         className,
       )}
-      initial={reduce ? { rotate: tilt } : { opacity: 0, y: 36, rotate: 0 }}
-      {...(immediate ? { animate: end } : { whileInView: end, viewport: { once: true, margin: '0px 0px -10% 0px' } })}
+      initial={reduce ? { rotate: tilt } : { opacity: 0, y: 90, scale: 0.92, rotate: -tilt * 2 }}
+      {...(immediate ? { animate: end } : { whileInView: end, viewport: { once: true, margin: '0px 0px -15% 0px' } })}
       whileHover={{ rotate: 0, transition: { duration: 0.3 } }}
-      transition={{ duration: 0.9, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1.3, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="overflow-hidden bg-steel">{children}</div>
+      <div className="overflow-hidden bg-steel">
+        <motion.div
+          initial={reduce ? false : { scale: 1.18 }}
+          {...(immediate ? { animate: { scale: 1 } } : { whileInView: { scale: 1 }, viewport: { once: true, margin: '0px 0px -15% 0px' } })}
+          transition={{ duration: 1.6, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
+      </div>
       {caption ? (
         <figcaption className={cn('font-hand leading-tight text-espresso', small ? 'pt-2 text-[15px]' : 'pt-3 text-[19px] sm:pt-4 sm:text-[21px]')}>{caption}</figcaption>
       ) : (

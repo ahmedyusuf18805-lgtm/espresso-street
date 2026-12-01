@@ -4,7 +4,7 @@ import { CANS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, useEvents, useSettings
 import { ukNow } from '../lib/status'
 import { cn, gbp } from '../lib/utils'
 import { Status } from '../components/Layout'
-import { Reveal } from '../components/Motion'
+import { Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 const hrs = (h: string) => h.replace(' - ', '–')
@@ -73,7 +73,7 @@ function Drinks() {
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Reveal><h2 className="h2">Iced, layered, sealed</h2></Reveal>
+            <RevealHeading className="h2">Iced, layered, sealed</RevealHeading>
             <Reveal delay={0.1}><p className="lead mt-4">Our signature drinks come in clear cans, so you can see every layer before the first sip.</p></Reveal>
           </div>
           <Reveal delay={0.2}>
@@ -156,7 +156,7 @@ function FindUs() {
     <section id="find" className="py-20 sm:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <Reveal><h2 className="h2">Find the van</h2></Reveal>
+          <RevealHeading className="h2">Find the van</RevealHeading>
           <Reveal delay={0.1}>
           <p className="lead mt-4">
             Every weekend on {s.permanent_location}, near the London Road roundabout and the University of Leicester.
@@ -237,7 +237,7 @@ function Story() {
           <img src="/media/van-sky.webp" alt="The Espresso St van parked outside on a sunny day, hatch open" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         </Polaroid>
         <div>
-          <Reveal><h2 className="h2">Two apprentices and a French classic</h2></Reveal>
+          <RevealHeading className="h2">Two apprentices and a French classic</RevealHeading>
           <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
             <Reveal delay={0.1}><p>
               Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.
@@ -274,7 +274,7 @@ function Catering() {
           </Polaroid>
         </div>
         <div className="px-5 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <Reveal><h2 className="h2">Bring the van to your event</h2></Reveal>
+          <RevealHeading className="h2">Bring the van to your event</RevealHeading>
           <Reveal delay={0.1}><p className="mt-4 max-w-prose text-[19px] text-white/85">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
           <dl className="mt-10 space-y-6">
             {facts.map(([t, d], i) => (
@@ -360,7 +360,7 @@ function Instagram() {
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Reveal><h2 className="h2">{INSTAGRAM_HANDLE}</h2></Reveal>
+            <RevealHeading className="h2">{INSTAGRAM_HANDLE}</RevealHeading>
             <Reveal delay={0.1}><p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p></Reveal>
           </div>
           <Reveal delay={0.2}>

@@ -29,10 +29,10 @@ export function Reveal({ children, delay = 0, className, as = 'div' }: { childre
   return (
     <M
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 44, filter: 'blur(8px)' }}
+      initial={reduce ? false : { opacity: 0, y: 72, filter: 'blur(10px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '0px 0px -22% 0px' }}
-      transition={{ duration: 1.1, delay, ease: EASE }}
+      transition={{ duration: 1.25, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -43,7 +43,7 @@ export function Reveal({ children, delay = 0, className, as = 'div' }: { childre
 export function PageFade({ children, k }: { children: ReactNode; k: string }) {
   const reduce = useReducedMotion()
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence mode="wait">
       <motion.div
         key={k}
         initial={reduce ? false : { opacity: 0 }}
@@ -82,5 +82,34 @@ export function Crossfade({ images, interval = 4500, className }: { images: { sr
         />
       ))}
     </div>
+  )
+}
+
+/** Section headings: each word slides up out of a mask, one after another. */
+export function RevealHeading({ children, className, delay = 0 }: { children: string; className?: string; delay?: number }) {
+  const reduce = useReducedMotion()
+  const words = children.split(' ')
+  return (
+    <motion.h2
+      className={className}
+      aria-label={children}
+      initial={reduce ? false : 'hidden'}
+      whileInView="shown"
+      viewport={{ once: true, margin: '0px 0px -18% 0px' }}
+      transition={{ staggerChildren: 0.09, delayChildren: delay }}
+    >
+      {words.map((w, n) => (
+        <span key={n} aria-hidden="true" className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+          <motion.span
+            className="inline-block"
+            variants={{ hidden: { y: '110%', rotate: 4 }, shown: { y: '0%', rotate: 0 } }}
+            transition={{ duration: 0.95, ease: EASE }}
+          >
+            {w}
+          </motion.span>
+          {n < words.length - 1 && '\u00a0'}
+        </span>
+      ))}
+    </motion.h2>
   )
 }

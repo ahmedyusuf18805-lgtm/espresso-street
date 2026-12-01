@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/data'
 import { cn } from '../lib/utils'
-import { Crossfade, Intro, Reveal } from '../components/Motion'
+import { Crossfade, Intro, Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 const EVENT_TYPES = ['Wedding', 'Car show or supercar meet', 'Corporate event', 'Brand activation', 'Festival', 'Private party', 'Other']
@@ -248,7 +248,7 @@ export default function Catering() {
       {/* occasions */}
       <section className="py-20 sm:py-28">
         <div className="wrap">
-          <Reveal><h2 className="h2">What we cater</h2></Reveal>
+          <RevealHeading className="h2">What we cater</RevealHeading>
           <ul className="mt-10 grid gap-x-16 border-t border-steel-line sm:grid-cols-2">
             {OCCASIONS.map(([t, d]) => (
               <Reveal as="li" key={t} className="border-b border-steel-line py-5">
@@ -263,7 +263,7 @@ export default function Catering() {
       {/* how it works: a real sequence, so numbered */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
-          <Reveal><h2 className="h2">How booking works</h2></Reveal>
+          <RevealHeading className="h2">How booking works</RevealHeading>
           <ol className="mt-10 grid gap-10 sm:grid-cols-3">
             {STEPS.map(([t, d], i) => (
               <Reveal as="li" key={t} delay={i * 0.12}>
@@ -280,7 +280,7 @@ export default function Catering() {
       <section id="book" className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <Reveal><h2 className="h2">Request a quote</h2></Reveal>
+            <RevealHeading className="h2">Request a quote</RevealHeading>
             <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
             <div className="mt-10 border-t border-steel-line pt-6">
               <h3 className="text-[19px] font-semibold">Prefer to talk?</h3>

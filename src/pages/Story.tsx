@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Crossfade, Intro, Reveal } from '../components/Motion'
+import { Crossfade, Intro, Reveal, RevealHeading } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 // Sources: Citroën H Van history (Wikipedia; Goodwood Road & Racing; CarAdvice design review; Citroënvie).
@@ -52,7 +52,7 @@ export default function Story() {
       {/* timeline: a real sequence, so the years carry the structure */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
-          <Reveal><h2 className="h2">The HY, from 1947</h2></Reveal>
+          <RevealHeading className="h2">The HY, from 1947</RevealHeading>
           <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <ol className="relative max-w-[760px] border-l-2 border-espresso/15 pl-8 sm:pl-12">
             {TIMELINE.map((t) => (
@@ -78,7 +78,7 @@ export default function Story() {
             <img src="/media/van-sky.webp" alt="Side view of the HY showing its ribbed, corrugated steel panels" loading="lazy" className="aspect-[4/5] w-full object-cover" />
           </Polaroid>
           <div className="lg:order-1">
-            <Reveal><h2 className="h2">Why it looks like that</h2></Reveal>
+            <RevealHeading className="h2">Why it looks like that</RevealHeading>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
               <p>
                 Those ribbed sides weren’t a style choice. Corrugating thin steel makes it much stiffer, so Citroën could build a strong van
@@ -101,7 +101,7 @@ export default function Story() {
             <img src="/media/cans-counter.webp" alt="Iced lattes in clear cans on the van’s counter" loading="lazy" className="aspect-square w-full object-cover" />
           </Polaroid>
           <div>
-            <Reveal><h2 className="h2">Two apprentices and one HY</h2></Reveal>
+            <RevealHeading className="h2">Two apprentices and one HY</RevealHeading>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white/85">
               <p>Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.</p>
               <p>
