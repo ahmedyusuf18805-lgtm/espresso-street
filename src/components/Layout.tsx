@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { PageFade } from './Motion'
 import { Menu as MenuIcon, X } from 'lucide-react'
 import { useSettings, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, COMPANY } from '../lib/data'
 import { useStatus } from '../lib/status'
@@ -41,6 +43,12 @@ function Header() {
   const { pathname, hash } = useLocation()
   useEffect(() => setOpen(false), [pathname, hash])
   useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+  useEffect(() => {
     const f = () => setScrolled(window.scrollY > 4)
     f()
     addEventListener('scroll', f, { passive: true })
@@ -77,21 +85,33 @@ function Header() {
           {open ? <X size={22} /> : <MenuIcon size={22} />}
         </button>
       </div>
-      {open && (
-        <div className="border-t border-steel-line bg-white lg:hidden">
-          <nav aria-label="Mobile" className="wrap flex flex-col py-3">
-            {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="py-3 text-[21px] font-medium">
-                {n.label}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-x-0 bottom-0 top-[68px] z-40 flex flex-col bg-white lg:hidden"
+            initial={{ clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
+          >
+            <nav aria-label="Mobile" className="wrap flex flex-1 flex-col justify-center gap-1">
+              {[{ to: '/', label: 'Home' }, ...NAV].map((n, i) => (
+                <motion.div key={n.to} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+                  <Link to={n.to} className="block py-2 font-display text-[52px] leading-none hover:text-red">
+                    {n.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div className="wrap pb-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
+              <Status className="mb-4" />
+              <Link to="/catering#book" className="btn btn-red h-14 w-full text-[17px]">
+                Book us for your event
               </Link>
-            ))}
-            <Status className="py-3" />
-            <Link to="/catering#book" className="btn btn-red mb-3 mt-2">
-              Book the van
-            </Link>
-          </nav>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
@@ -141,6 +161,15 @@ function Footer() {
   )
 }
 
+function RouteFade() {
+  const { pathname } = useLocation()
+  return (
+    <PageFade k={pathname}>
+      <Outlet />
+    </PageFade>
+  )
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
@@ -159,7 +188,7 @@ export default function Layout() {
       <ScrollManager />
       <Header />
       <main className="pt-[68px]">
-        <Outlet />
+        <RouteFade />
       </main>
       <Footer />
       <BasketDrawer />

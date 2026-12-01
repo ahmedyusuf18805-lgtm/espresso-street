@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, useMenu, type MenuItem } from '../lib/data'
 import { cn } from '../lib/utils'
+import { Crossfade, Intro, Reveal } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 type Temp = 'all' | 'hot' | 'iced'
@@ -65,16 +66,16 @@ export default function Menu() {
   return (
     <>
       <section className="wrap grid items-end gap-10 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-20">
-        <div>
+        <Intro>
           <p className="mb-3 -rotate-2 font-hand text-[24px] text-red">Poured from the hatch</p>
           <h1 className="display text-[65px] sm:text-[81px] xl:text-[101px]">The menu</h1>
           <p className="lead mt-4">
             Everything we pour from the hatch. Espresso is pulled on our La Marzocco Linea Mini, and every signature and matcha comes hot or
             sealed over ice in a clear can.
           </p>
-        </div>
-        <Polaroid tilt={2} caption="Today at the hatch" className="hidden w-[300px] lg:block">
-          <img src="/media/cans-counter.webp" alt="Iced lattes in clear Espresso St cans on the van counter" className="aspect-square w-full object-cover" />
+        </Intro>
+        <Polaroid immediate tilt={2} caption="Today at the hatch" className="hidden w-[300px] lg:block">
+          <Crossfade className="aspect-square w-full" images={[{ src: '/media/cans-counter.webp', alt: 'Iced lattes in clear cans on the van counter' }, { src: '/media/can-night-1.webp', alt: 'A matcha can held up against the van' }, { src: '/media/cans-stack.webp', alt: 'Three cans stacked' }]} />
         </Polaroid>
       </section>
 
@@ -110,7 +111,8 @@ export default function Menu() {
       <section className="wrap py-14 sm:py-20">
         <div className="grid gap-x-20 gap-y-16 lg:grid-cols-2">
           {groups.map((g) => (
-            <div key={g.id} id={g.id} className="scroll-mt-36">
+            <Reveal key={g.id} className="scroll-mt-36">
+            <div id={g.id}>
               <div className="flex items-baseline justify-between gap-4 border-b-2 border-espresso pb-2">
                 <h2 className="display text-[52px] sm:text-[65px]">{g.label}</h2>
                 {g.note && <span className="-rotate-2 font-hand text-[18px] text-red">{g.note}</span>}
@@ -132,6 +134,7 @@ export default function Menu() {
                 />
               )}
             </div>
+            </Reveal>
           ))}
         </div>
 

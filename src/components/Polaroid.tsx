@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '../lib/utils'
 
 /**
- * Instant-photo frame: white border, deeper bottom lip for a handwritten caption,
- * a slight tilt that straightens on hover.
+ * Instant-photo frame: white border, deeper bottom lip for a handwritten caption.
+ * Rises into view and settles into its tilt the first time it's scrolled to,
+ * then straightens on hover.
  */
 export default function Polaroid({
   children,
@@ -11,21 +13,29 @@ export default function Polaroid({
   tilt = 0,
   small,
   className,
+  immediate,
 }: {
   children: ReactNode
   caption?: ReactNode
   tilt?: number
   small?: boolean
   className?: string
+  /** animate on load instead of on scroll (for page-top photos) */
+  immediate?: boolean
 }) {
+  const reduce = useReducedMotion()
+  const end = { opacity: 1, y: 0, rotate: tilt }
   return (
-    <figure
+    <motion.figure
       className={cn(
-        'polaroid relative bg-white shadow-[0_1px_2px_rgba(36,23,15,.12),0_18px_36px_-18px_rgba(36,23,15,.45)] transition-transform duration-300 ease-out hover:!rotate-0',
+        'polaroid relative bg-white shadow-[0_1px_2px_rgba(36,23,15,.12),0_18px_36px_-18px_rgba(36,23,15,.45)]',
         small ? 'p-2 pb-2' : 'p-3 pb-3 sm:p-4 sm:pb-4',
         className,
       )}
-      style={{ rotate: `${tilt}deg` }}
+      initial={reduce ? { rotate: tilt } : { opacity: 0, y: 36, rotate: 0 }}
+      {...(immediate ? { animate: end } : { whileInView: end, viewport: { once: true, margin: '0px 0px -10% 0px' } })}
+      whileHover={{ rotate: 0, transition: { duration: 0.3 } }}
+      transition={{ duration: 0.9, delay: immediate ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="overflow-hidden bg-steel">{children}</div>
       {caption ? (
@@ -33,6 +43,6 @@ export default function Polaroid({
       ) : (
         !small && <div className="h-8 sm:h-10" aria-hidden="true" />
       )}
-    </figure>
+    </motion.figure>
   )
 }

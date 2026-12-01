@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Crossfade, Intro, Reveal } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 // Sources: Citroën H Van history (Wikipedia; Goodwood Road & Racing; CarAdvice design review; Citroënvie).
@@ -35,32 +36,32 @@ export default function Story() {
     <>
       {/* hero */}
       <section className="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-20">
-        <div>
+        <Intro>
           <p className="mb-3 -rotate-2 font-hand text-[24px] text-red">Our story</p>
           <h1 className="display text-[65px] sm:text-[81px] xl:text-[101px]">A French workhorse, rebuilt in Leicester</h1>
           <p className="lead mt-6">
             Our van is a Citroën HY, one of the most recognisable vans ever made. Here’s where it came from, and how it ended up pouring
             coffee on Victoria Park Road.
           </p>
-        </div>
-        <Polaroid tilt={2} caption="Our 1957 HY, hatch up" className="mx-auto w-full max-w-[540px]">
-          <img src="/media/van-side.webp" alt="The red Espresso St Citroën HY with its serving hatch open" className="aspect-[4/3] w-full object-cover" />
+        </Intro>
+        <Polaroid immediate tilt={2} caption="Our 1957 HY, hatch up" className="mx-auto w-full max-w-[540px]">
+          <Crossfade className="aspect-[4/3] w-full" images={[{ src: '/media/van-side.webp', alt: 'The red Espresso St Citroën HY with its serving hatch open' }, { src: '/media/van-sky.webp', alt: 'The van parked outside on a sunny day' }, { src: '/media/van-event.webp', alt: 'The van serving at an event' }]} />
         </Polaroid>
       </section>
 
       {/* timeline: a real sequence, so the years carry the structure */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
-          <h2 className="h2">The HY, from 1947</h2>
+          <Reveal><h2 className="h2">The HY, from 1947</h2></Reveal>
           <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <ol className="relative max-w-[760px] border-l-2 border-espresso/15 pl-8 sm:pl-12">
             {TIMELINE.map((t) => (
-              <li key={t.year} className="relative pb-12 last:pb-0">
+              <Reveal as="li" key={t.year} className="relative pb-12 last:pb-0">
                 <span className="absolute -left-[41px] top-2 h-4 w-4 rounded-full border-[3px] border-steel bg-red sm:-left-[57px]" aria-hidden="true" />
                 <p className="font-hand text-[26px] leading-none text-red">{t.year}</p>
                 <h3 className="mt-2 text-[26.5px] font-semibold leading-tight">{t.title}</h3>
                 <p className="mt-2 max-w-prose text-[17px] leading-relaxed text-espresso-soft">{t.body}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <div className="hidden lg:block">
@@ -77,7 +78,7 @@ export default function Story() {
             <img src="/media/van-sky.webp" alt="Side view of the HY showing its ribbed, corrugated steel panels" loading="lazy" className="aspect-[4/5] w-full object-cover" />
           </Polaroid>
           <div className="lg:order-1">
-            <h2 className="h2">Why it looks like that</h2>
+            <Reveal><h2 className="h2">Why it looks like that</h2></Reveal>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
               <p>
                 Those ribbed sides weren’t a style choice. Corrugating thin steel makes it much stiffer, so Citroën could build a strong van
@@ -100,7 +101,7 @@ export default function Story() {
             <img src="/media/cans-counter.webp" alt="Iced lattes in clear cans on the van’s counter" loading="lazy" className="aspect-square w-full object-cover" />
           </Polaroid>
           <div>
-            <h2 className="h2">Two apprentices and one HY</h2>
+            <Reveal><h2 className="h2">Two apprentices and one HY</h2></Reveal>
             <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-white/85">
               <p>Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.</p>
               <p>

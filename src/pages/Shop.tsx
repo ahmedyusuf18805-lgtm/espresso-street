@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { INSTAGRAM_URL, fromPrice, priceFor, useShop, type Product } from '../lib/data'
 import { useCart } from '../lib/cart'
 import { cn, gbp } from '../lib/utils'
+import { Intro } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 import { QtyStepper } from '../components/Basket'
 
@@ -107,11 +108,11 @@ export default function Shop() {
 
   return (
     <>
-      <section className="wrap pb-10 pt-12 sm:pt-16 lg:pt-20">
+      <Intro className="wrap pb-10 pt-12 sm:pt-16 lg:pt-20">
         <p className="mb-3 -rotate-2 font-hand text-[24px] text-red">Take a bit of the van home</p>
         <h1 className="display text-[65px] sm:text-[81px] xl:text-[101px]">Shop</h1>
         <p className="lead mt-4">Our house beans, the ceremonial matcha from our cans, and merch with the HY on it.</p>
-      </section>
+      </Intro>
 
       <section className="wrap pb-20 sm:pb-28">
         <ul className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

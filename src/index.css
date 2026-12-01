@@ -39,7 +39,7 @@
   from { clip-path: inset(0 0 0 100%); transform: translateX(8%); }
   to { clip-path: inset(0 0 0 0); transform: none; }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 .anim-pull-up { animation: pull-up 1.2s cubic-bezier(.16, .84, .3, 1) both; }
 @keyframes drive {
   0% { transform: translateX(70%); opacity: 0; }
@@ -48,7 +48,7 @@
   100% { transform: none; }
 }
 .anim-drive { animation: drive 1.3s cubic-bezier(.2, .8, .25, 1) both; transform-origin: 40% 95%; }
-.anim-rise { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.anim-rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

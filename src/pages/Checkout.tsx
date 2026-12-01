@@ -4,6 +4,7 @@ import { Lock } from 'lucide-react'
 import { useCart } from '../lib/cart'
 import { cn, gbp } from '../lib/utils'
 import { CONTACT_EMAIL } from '../lib/data'
+import { Intro } from '../components/Motion'
 
 /**
  * Checkout. Everything up to payment is built; the payment step is a placeholder
@@ -70,7 +71,7 @@ export default function Checkout() {
 
   return (
     <section className="wrap py-12 sm:py-16">
-      <h1 className="display text-[65px] sm:text-[81px]">Checkout</h1>
+      <Intro><h1 className="display text-[65px] sm:text-[81px]">Checkout</h1></Intro>
       <form onSubmit={startPayment} noValidate className="mt-10 grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
         <div className="space-y-12">
           <fieldset>

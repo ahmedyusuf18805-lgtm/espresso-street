@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/data'
 import { cn } from '../lib/utils'
+import { Crossfade, Intro, Reveal } from '../components/Motion'
 import Polaroid from '../components/Polaroid'
 
 const EVENT_TYPES = ['Wedding', 'Car show or supercar meet', 'Corporate event', 'Brand activation', 'Festival', 'Private party', 'Other']
@@ -214,7 +215,7 @@ export default function Catering() {
     <>
       {/* hero */}
       <section className="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
-        <div>
+        <Intro>
           <h1 className="display text-[65px] sm:text-[81px] xl:text-[101px]">Bring the van to your event</h1>
           <p className="lead mt-6">
             A fully self-sufficient coffee van with silent battery power. No generator noise or fumes, anywhere in the UK.
@@ -222,15 +223,9 @@ export default function Catering() {
           <a href="#book" className="btn btn-red mt-8 h-14 w-full px-8 text-[17px] shadow-[0_10px_24px_-10px_rgba(217,26,42,.7)] sm:w-auto">
             Get a quote
           </a>
-        </div>
-        <Polaroid tilt={1.8} caption="Serving the crowd" className="mx-auto w-full max-w-[560px]">
-          <img
-            src="/media/van-event.webp"
-            alt="The Espresso St van serving guests at an outdoor event"
-            className="aspect-[4/3] w-full object-cover"
-            width={1100}
-            height={640}
-          />
+        </Intro>
+        <Polaroid immediate tilt={1.8} caption="Serving the crowd" className="mx-auto w-full max-w-[560px]">
+          <Crossfade className="aspect-[4/3] w-full" images={[{ src: '/media/van-event.webp', alt: 'The van serving at an event' }, { src: '/media/cans-bench.webp', alt: 'Three Espresso St cans on a bench by the van' }, { src: '/media/van-side.webp', alt: 'The red Espresso St Citroën HY with its serving hatch open' }]} />
         </Polaroid>
       </section>
 
@@ -253,13 +248,13 @@ export default function Catering() {
       {/* occasions */}
       <section className="py-20 sm:py-28">
         <div className="wrap">
-          <h2 className="h2">What we cater</h2>
+          <Reveal><h2 className="h2">What we cater</h2></Reveal>
           <ul className="mt-10 grid gap-x-16 border-t border-steel-line sm:grid-cols-2">
             {OCCASIONS.map(([t, d]) => (
-              <li key={t} className="border-b border-steel-line py-5">
+              <Reveal as="li" key={t} className="border-b border-steel-line py-5">
                 <h3 className="text-[21px] font-semibold">{t}</h3>
                 <p className="mt-1 text-espresso-soft">{d}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -268,14 +263,14 @@ export default function Catering() {
       {/* how it works: a real sequence, so numbered */}
       <section className="bg-steel py-20 sm:py-28">
         <div className="wrap">
-          <h2 className="h2">How booking works</h2>
+          <Reveal><h2 className="h2">How booking works</h2></Reveal>
           <ol className="mt-10 grid gap-10 sm:grid-cols-3">
             {STEPS.map(([t, d], i) => (
-              <li key={t}>
+              <Reveal as="li" key={t} delay={i * 0.12}>
                 <span className="display block text-[52px] text-red">{i + 1}</span>
                 <h3 className="mt-2 text-[21px] font-semibold">{t}</h3>
                 <p className="mt-1 text-espresso-soft">{d}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -285,7 +280,7 @@ export default function Catering() {
       <section id="book" className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <h2 className="h2">Request a quote</h2>
+            <Reveal><h2 className="h2">Request a quote</h2></Reveal>
             <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
             <div className="mt-10 border-t border-steel-line pt-6">
               <h3 className="text-[19px] font-semibold">Prefer to talk?</h3>
