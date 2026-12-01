@@ -74,15 +74,17 @@ function Drinks() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal><h2 className="h2">Iced, layered, sealed</h2></Reveal>
-            <p className="lead mt-4">Our signature drinks come in clear cans, so you can see every layer before the first sip.</p>
+            <Reveal delay={0.1}><p className="lead mt-4">Our signature drinks come in clear cans, so you can see every layer before the first sip.</p></Reveal>
           </div>
-          <Link to="/menu" className="link">
-            See the full menu
-          </Link>
+          <Reveal delay={0.2}>
+            <Link to="/menu" className="link">
+              See the full menu
+            </Link>
+          </Reveal>
         </div>
         <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-pl-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
           {cans.map((c, i) => (
-            <li key={c.name} className="w-[70vw] shrink-0 snap-start py-3 sm:w-auto">
+            <Reveal as="li" delay={i * 0.1} key={c.name} className="w-[70vw] shrink-0 snap-start py-3 sm:w-auto">
               <Polaroid tilt={[-1.5, 1.2, -0.8, 1.6][i % 4]} caption={<h3>{c.name}</h3>}>
                 <div className="grid aspect-[4/5] place-items-center text-espresso-soft">
                   <div className="flex flex-col items-center gap-3">
@@ -98,7 +100,7 @@ function Drinks() {
                 <p className="text-[15px] leading-snug text-espresso-soft">{c.description}</p>
                 <span className="text-[17px] font-semibold tabular-nums">{gbp(c.price)}</span>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
@@ -155,9 +157,12 @@ function FindUs() {
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <Reveal><h2 className="h2">Find the van</h2></Reveal>
+          <Reveal delay={0.1}>
           <p className="lead mt-4">
             Every weekend on {s.permanent_location}, near the London Road roundabout and the University of Leicester.
           </p>
+          </Reveal>
+          <Reveal delay={0.2}>
           <Status className="mt-6 text-[16px]" />
           <table className="mt-6 w-full text-[17px]">
             <tbody>
@@ -175,13 +180,17 @@ function FindUs() {
           <a href={MAPS_URL} target="_blank" rel="noreferrer" className="btn btn-red mt-8">
             Get directions
           </a>
+          </Reveal>
         </div>
         <MapPanel />
       </div>
 
       <div className="wrap mt-20">
+        <Reveal>
         <h3 className="text-[26.5px] font-semibold">Pop-ups and shows</h3>
         <p className="mt-1 text-espresso-soft">Car meets, festivals and rallies we’re booked for, on top of our weekend pitch.</p>
+        </Reveal>
+        <Reveal delay={0.12}>
         {events === null ? (
           <div className="mt-6 h-16 animate-pulse rounded-md bg-steel" />
         ) : events.length === 0 ? (
@@ -213,6 +222,7 @@ function FindUs() {
             ))}
           </ol>
         )}
+        </Reveal>
       </div>
     </section>
   )
@@ -229,17 +239,19 @@ function Story() {
         <div>
           <Reveal><h2 className="h2">Two apprentices and a French classic</h2></Reveal>
           <div className="mt-6 space-y-4 text-[19px] leading-[1.6] text-espresso-soft">
-            <p>
+            <Reveal delay={0.1}><p>
               Espresso St is Ahmed and Hussain: two 20-year-old apprentices who love coffee and know their way around an engine.
-            </p>
-            <p>
+            </p></Reveal>
+            <Reveal delay={0.2}><p>
               We bought a classic Citroën HY and rebuilt it by hand, then fitted a La Marzocco Linea Mini, a Mahlkönig grinder and an
               off-grid battery system. It runs silent, with no generator, wherever we park it.
-            </p>
+            </p></Reveal>
           </div>
-          <Link to="/story" className="link mt-8 inline-block text-[17px]">
-            Read the story of our van
-          </Link>
+          <Reveal delay={0.3}>
+            <Link to="/story" className="link mt-8 inline-block text-[17px]">
+              Read the story of our van
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -263,18 +275,20 @@ function Catering() {
         </div>
         <div className="px-5 py-16 sm:px-12 lg:px-16 lg:py-24">
           <Reveal><h2 className="h2">Bring the van to your event</h2></Reveal>
-          <p className="mt-4 max-w-prose text-[19px] text-white/85">Weddings, car shows, brand launches, corporate days and private parties.</p>
+          <Reveal delay={0.1}><p className="mt-4 max-w-prose text-[19px] text-white/85">Weddings, car shows, brand launches, corporate days and private parties.</p></Reveal>
           <dl className="mt-10 space-y-6">
-            {facts.map(([t, d]) => (
-              <div key={t}>
+            {facts.map(([t, d], i) => (
+              <Reveal key={t} delay={0.15 + i * 0.1}>
                 <dt className="text-[19px] font-semibold">{t}</dt>
                 <dd className="mt-1 max-w-[46ch] text-white/80">{d}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
-          <Link to="/catering" className="btn btn-white mt-10">
-            Get a quote
-          </Link>
+          <Reveal delay={0.2}>
+            <Link to="/catering" className="btn btn-white mt-10">
+              Get a quote
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -347,11 +361,13 @@ function Instagram() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal><h2 className="h2">{INSTAGRAM_HANDLE}</h2></Reveal>
-            <p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p>
+            <Reveal delay={0.1}><p className="lead mt-4">Our latest posts and videos. Tap one to watch it on Instagram.</p></Reveal>
           </div>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
-            Follow on Instagram
-          </a>
+          <Reveal delay={0.2}>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
+              Follow on Instagram
+            </a>
+          </Reveal>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
           {posts.map((p, i) => (
