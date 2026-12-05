@@ -8,8 +8,9 @@
 */
 @font-face {
   font-family: 'Hate Your Writing';
-  src: url('/fonts/hate-your-writing.woff2') format('woff2'), url('/fonts/hate-your-writing.ttf') format('truetype');
+  src: url('/fonts/hate-your-writing.woff2') format('woff2');
   font-display: swap;
+  size-adjust: 135%;
 }
 
 @layer base {
