@@ -1,7 +1,7 @@
 import { usePageMeta } from '../lib/meta'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { supabase } from '../lib/supabase'
 import { CONTACT_EMAIL, FAQ, INSTAGRAM_HANDLE, INSTAGRAM_URL, PRICE_FROM, TESTIMONIALS } from '../lib/data'
@@ -22,7 +22,7 @@ const OCCASIONS = [
 
 const STEPS = [
   ['Tell us about your event', 'Send the date, location, rough guest numbers and how long you need us, using the form below.'],
-  ['Get your quote', 'We reply with an itemised quote based on location, hours and guest count.'],
+  ['Get your quote', 'Within 48 hours we reply with an itemised quote based on location, hours and guest count.'],
   ['We pull up and pour', 'Confirm, and we arrive self-sufficient and ready to serve. No power or water hook-up needed.'],
 ]
 
@@ -127,7 +127,7 @@ function BookingForm() {
       <div role="status" className="rounded-md border border-steel-line bg-white p-6 sm:p-8">
         <h3 className="text-[26.5px] font-semibold leading-tight">Booking request sent</h3>
         <p className="mt-2 text-espresso-soft">
-          Thanks, {sent.full_name.split(' ')[0]}. We’ll email you at <span className="font-semibold text-espresso">{sent.email}</span> with your quote.
+          Thanks, {sent.full_name.split(' ')[0]}. We’ll email you at <span className="font-semibold text-espresso">{sent.email}</span> with your quote within 48 hours.
         </p>
         <dl className="mt-6 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2 border-t border-steel-line pt-5 text-[15px]">
           <dt className="text-espresso-soft">Event</dt>
@@ -273,6 +273,11 @@ export default function Catering() {
           <a id="hero-book" href="#book" className="btn btn-red mt-8 h-14 w-full px-8 text-[17px] sm:w-auto">
             Book the van
           </a>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
+            <li className="flex items-center gap-1.5"><Check size={17} aria-hidden="true" className="text-matcha" />5-star food hygiene rating</li>
+            <li className="flex items-center gap-1.5"><Check size={17} aria-hidden="true" className="text-matcha" />Fully insured</li>
+            <li className="flex items-center gap-1.5"><Check size={17} aria-hidden="true" className="text-matcha" />Quotes within 48 hours</li>
+          </ul>
         </Intro>
         <Polaroid immediate tilt={1.8} caption="At the hatch" className="mx-auto w-full max-w-[560px]">
           <Crossfade className="aspect-[4/3] w-full" images={[{ src: '/media/van-event.webp', alt: 'The van serving at an event' }, { src: '/media/cans-bench.webp', alt: 'Three Espresso St cans on a bench by the van' }, { src: '/media/van-side.webp', alt: 'The red Espresso St Citroën HY with its serving hatch open' }]} />
@@ -369,7 +374,7 @@ export default function Catering() {
           <div>
             <RevealHeading className="h2">Book the van</RevealHeading>
             <Reveal>
-              <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll send an itemised quote.</p>
+              <p className="lead mt-4">Every event is different, so we price each one individually. Tell us what you have in mind and we’ll reply with an itemised quote within 48 hours.</p>
               {PRICE_FROM && <p className="mt-4 text-[19px] font-semibold">{PRICE_FROM}</p>}
             </Reveal>
             <Reveal className="mt-10 border-t border-steel-line pt-6">

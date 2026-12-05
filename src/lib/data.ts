@@ -267,12 +267,15 @@ export const TESTIMONIALS: { quote: string; name: string; event: string }[] = []
 /** e.g. 'Event bookings from £250'. Empty = not shown. */
 export const PRICE_FROM = ''
 
-/** Only answers we know are true. Add more as you confirm them (deposit, notice, space, drinks per hour, hygiene rating, insurance). */
+/** Only answers we know are true. Confirmed 5 Dec: notice (30+ days), 5-star hygiene, fully insured, 48-hour replies. No starting price or drinks-per-hour (Ahmed's choice). */
 export const FAQ: { q: string; a: string }[] = [
   { q: 'Do you need power or water at the venue?', a: 'No. The van runs on its own battery system and arrives ready to serve, so there’s no hook-up and no generator.' },
   { q: 'Is the van noisy?', a: 'No. With no generator it runs silent, so we can set up right next to your guests.' },
   { q: 'How far will you travel?', a: 'We’re based in Leicester and cover the Midlands as standard. Further afield, anywhere in the UK, on request.' },
   { q: 'What drinks can you serve?', a: 'Anything from our menu, hot or iced: classics, signature lattes, ceremonial matcha and tea. Iced drinks come sealed in our clear cans.' },
   { q: 'Can you cater for dairy-free guests?', a: 'Yes. We carry oat and almond milk. For allergies, tell us in the booking form and we’ll go through what’s in each drink.' },
+  { q: 'How much notice do you need?', a: 'Ideally 30 days or more, so we can plan your event properly. If your date is sooner, send a booking request and we’ll check if we’re free.' },
+  { q: 'Are you insured and hygiene rated?', a: 'Yes. We’re fully insured and have a 5-star food hygiene rating.' },
+  { q: 'How quickly will I hear back?', a: 'We reply to every booking request within 48 hours.' },
   { q: 'How much does it cost?', a: 'Every event is priced individually, based on location, hours and guest count. Send a booking request and we’ll reply with an itemised quote.' },
 ]
